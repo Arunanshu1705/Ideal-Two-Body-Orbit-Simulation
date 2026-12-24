@@ -1,0 +1,250 @@
+# Ideal Two-Body Orbit Simulation
+
+A Python-based scientific computing project that simulates a satellite
+orbiting Earth using Newtonian gravitational mechanics in two dimensions,
+with two numerical integrators, conservation-law analysis, publication-grade
+visualizations, and a formal convergence study.
+
+## 1. Project overview
+
+The satellite is treated as a point mass moving under the inverse-square
+gravitational attraction of a spherical Earth. The relative two-body
+equations of motion are integrated with (a) first-order explicit Euler and
+(b) classical fourth-order Runge–Kutta methods, and the results are compared
+against each other and against the analytic circular-orbit solution.
+
+## 2. Objectives
+
+- Implement the Newtonian two-body gravitational model in SI units.
+- Integrate the orbit with Euler and RK4 and store full trajectories.
+- Quantify conservation of energy and angular momentum for each method.
+- Validate accuracy against the analytic solution and measure convergence
+  order as a function of the time step.
+- Produce publication-quality figures and machine-readable CSV outputs.
+
+## 3. Newtonian gravitational model
+
+Assumptions:
+
+- Earth is a spherical body; the satellite is a point mass.
+- Only Newtonian gravity acts between them — no drag, oblateness (J2),
+  third bodies, or relativistic corrections.
+- Motion is confined to a 2-D plane (the orbital plane).
+
+The relative coordinate **r** = **r**_sat − **r**_Earth obeys
+
+```
+r_ddot = -mu * r / |r|^3,     mu = G (M + m)
+```
+
+Using `mu = G(M+m)` rather than `GM` is the exact two-body treatment: for
+this system m/M ≈ 8.4e-23, so `mu ≈ GM` to better than one part in 1e22 —
+the distinction is kept for correctness but is physically irrelevant.
+
+## 4. Equations of motion
+
+State vector `y = [x, y, vx, vy]`:
+
+```
+dx/dt  = vx
+dy/dt  = vy
+dvx/dt = -mu * x / r^3
+dvy/dt = -mu * y / r^3
+r      = sqrt(x^2 + y^2)
+```
+
+## 5. Euler integration
+
+First-order explicit (forward) Euler:
+
+```
+y_{n+1} = y_n + dt * f(y_n)
+```
+
+One derivative evaluation per step; local error O(dt²), global error O(dt).
+Being non-symplectic, it injects energy systematically — the dominant error
+source in this project.
+
+## 6. RK4 integration
+
+Classical fourth-order Runge–Kutta:
+
+```
+k1 = f(y_n)
+k2 = f(y_n + dt/2 * k1)
+k3 = f(y_n + dt/2 * k2)
+k4 = f(y_n + dt   * k3)
+y_{n+1} = y_n + dt/6 * (k1 + 2 k2 + 2 k3 + k4)
+```
+
+Four derivative evaluations per step; local error O(dt⁵), global error
+O(dt⁴). Not symplectic either, so energy is conserved only to O(dt⁴) over
+finite times — excellent here, but not exact in the strict long-term sense.
+
+## 7. Energy calculations
+
+Two formulations are computed and distinguished:
+
+- **Specific relative orbital energy** (per unit mass of the relative
+  coordinate):
+
+  ```
+  epsilon = 0.5 * (vx^2 + vy^2) - mu / r        [J/kg]
+  ```
+
+- **Total two-body mechanical energy**, with reduced mass
+  `mu_red = M*m/(M+m)`:
+
+  ```
+  E = 0.5 * mu_red * v^2 - G*M*m / r = mu_red * epsilon   [J]
+  ```
+
+For the circular reference orbit, `epsilon = -mu/(2 r0)`.
+
+## 8. Angular momentum calculations
+
+- Specific angular momentum of the relative coordinate:
+
+  ```
+  h = x*vy - y*vx                              [m^2/s]
+  ```
+
+- Total orbital angular momentum: `L = mu_red * h`  [kg m²/s]
+
+For the circular orbit, `h = r0 * v0` and `L = mu_red * r0 * v0`.
+
+Conservation metrics reported per integrator: initial/final values, final
+relative error `|q(T)-q(0)|/|q(0)|`, and maximum absolute relative error.
+
+## 9. Simulation configuration
+
+| Parameter            | Value                        | Units   |
+|----------------------|------------------------------|---------|
+| G                    | 6.67430e-11                  | m³ kg⁻¹ s⁻² |
+| Earth mass M         | 5.972e24                     | kg      |
+| Earth radius         | 6.371e6                      | m       |
+| Satellite mass m     | 500.0                        | kg      |
+| Initial altitude     | 400e3                        | m       |
+| Initial radius r0    | 6.771e6                      | m       |
+| Initial position     | (r0, 0)                      | m       |
+| Initial velocity     | (0, sqrt(mu/r0)) ≈ 7672.5    | m/s     |
+| Time step dt         | 10                           | s       |
+| Duration             | 2 orbital periods ≈ 11090    | s       |
+| Orbital period T     | ≈ 5544.9 ≈ 92.4 min          | s       |
+
+State: `y = [x, y, vx, vy]`, all internal quantities in SI units.
+
+## 10. Installation
+
+Python 3.10+ required.
+
+```bash
+pip install -r requirements.txt
+```
+
+Dependencies: `numpy`, `matplotlib`, `pytest` — nothing else.
+
+## 11. Execution
+
+```bash
+python main.py                 # simulation + analysis + plots
+python main.py --convergence   # additionally run the Phase-6 study
+pytest tests/                  # run the test suite (79 tests)
+```
+
+`main.py` validates the initial conditions, runs both integrators over two
+periods, exports trajectories, computes conservation diagnostics, renders
+all figures, and exits non-zero if any validation check fails.
+
+## 12. Repository structure
+
+```
+Ideal-Two-Body-Orbit-Simulation/
+|-- main.py               Simulation driver: ICs, runs, CSV export, validation
+|-- config.py             Physical constants and simulation parameters (SI)
+|-- physics.py            mu, distance, acceleration, v_c, period
+|-- integrators.py        euler_step, rk4_step, derivatives
+|-- analysis.py           Energy/angular-momentum analysis + CSV outputs
+|-- visualization.py      Matplotlib figures (300 DPI PNG)
+|-- convergence.py        dt-sweep, error metrics, convergence orders
+|-- requirements.txt      numpy, matplotlib, pytest
+|-- README.md             This file
+|-- tests/                79 automated tests across 6 modules
+`-- results/              Generated outputs
+    |-- euler_traj.csv, rk4_traj.csv          trajectories (time,x,y,vx,vy)
+    |-- energy_analysis.csv                  epsilon and E vs time
+    |-- angular_momentum_analysis.csv        h and L vs time
+    |-- conservation_summary.csv             per-integrator error metrics
+    |-- plots/                               5 publication figures
+    `-- convergence/                         sweep CSVs + 6 study figures
+```
+
+## 13. Generated plots and their interpretation
+
+`results/plots/` (from stored trajectories — plotting never re-simulates):
+
+1. **trajectory.png** — Earth (to scale) plus both trajectories in km,
+   equal aspect. Both overlay a near-perfect circle; Euler's path visibly
+   departs from RK4's over two periods.
+2. **energy.png** — specific orbital energy ε(t) [J/kg]. RK4 is flat at
+   ε₀ = −μ/2r₀; Euler trends upward ~19%.
+3. **relative_energy_error.png** — |ε(t)−ε(0)|/|ε(0)|, log scale.
+   RK4 ~1e-10 vs Euler ~0.19.
+4. **angular_momentum.png** — specific h(t) = x·vy − y·vx [m²/s].
+   RK4 flat; Euler drifts ~11%.
+5. **relative_angular_momentum_error.png** — |h(t)−h(0)|/|h(0)|, log scale.
+
+`results/convergence/` (Phase-6 study):
+
+6. **timestep_{energy,L,position}_error.png** — log-log error vs dt.
+7. **accuracy_vs_cost.png** — error vs total derivative evaluations.
+8. **trajectory_vs_analytical.png** — numerical vs analytic circle.
+9. **euler_vs_rk4_error_growth.png** — semilog error growth at dt = 10 s.
+
+## 14. Numerical comparison (headline results)
+
+Conservation over two periods at dt = 10 s (max abs relative error):
+
+| Method | Energy error | Angular-momentum error | Max position error |
+|--------|-------------|------------------------|--------------------|
+| Euler  | 1.87e-1     | 1.09e-1                | 1.84 (rel. to r0)  |
+| RK4    | 6.52e-11    | 3.26e-11               | 5.4e-9             |
+
+Convergence orders measured by log-log fit of final position error vs dt
+(dt = 15 … 0.9375 s, one period):
+
+| Method | Observed order | Theoretical |
+|--------|---------------|-------------|
+| Euler  | 0.95          | 1           |
+| RK4    | 4.05          | 4           |
+
+Time-step sweep (max relative energy error): Euler grows roughly linearly
+with dt (2.7% at 1 s → 45% at 60 s); RK4 grows as dt⁴ (1e-14 → 5e-7).
+At dt = 60 s RK4 still beats Euler at dt = 1 s by ~5 orders of magnitude —
+method order dominates step size for this problem.
+
+## 15. Limitations and future improvements
+
+Limitations:
+
+- Strictly 2-D; no inclination or out-of-plane dynamics.
+- No perturbations: perfect Keplerian orbit, so conservation tests are
+  necessary but the dynamics are integrable.
+- Circular reference orbit only; elliptical orbits would exercise the
+  integrators more strongly (varying curvature, periapsis passages).
+- Fixed-step integration; no adaptive step-size control.
+- Explicit Euler is included for comparison/education, not production use.
+
+Future improvements:
+
+- Velocity Verlet / leapfrog (symplectic) integrator for genuine long-term
+  energy conservation.
+- Adaptive RK45 (e.g., `scipy.solve_ivp`) with error control.
+- Elliptical-orbit scenarios and initial-condition sweeps.
+- Animation or interactive exploration (e.g., `matplotlib.animation`).
+- Relativistic or J2 perturbation terms as optional physics modules.
+
+## Acknowledgments
+
+Built as a teaching-grade scientific-computing project. All equations,
+constants, and validation tolerances are documented inline in the source.
