@@ -81,20 +81,20 @@ def test_rk4_exact_for_constant_derivative_problem():
 
 # --- Time-step edge cases ---
 
-@pytest.mark.parametrize("step", [integrators.euler_step, integrators.rk4_step])
+@pytest.mark.parametrize("step", [integrators.euler_step, integrators.rk4_step, integrators.velocity_verlet_step])
 def test_zero_dt_returns_state_unchanged(step):
     state = np.array([R0, 0.0, 0.0, V0])
     result = step(state, 0.0)
     np.testing.assert_array_equal(result, state)
 
 
-@pytest.mark.parametrize("step", [integrators.euler_step, integrators.rk4_step])
+@pytest.mark.parametrize("step", [integrators.euler_step, integrators.rk4_step, integrators.velocity_verlet_step])
 def test_negative_dt_raises(step):
     with pytest.raises(ValueError):
         step(np.array([R0, 0.0, 0.0, V0]), -1.0)
 
 
-@pytest.mark.parametrize("step", [integrators.euler_step, integrators.rk4_step])
+@pytest.mark.parametrize("step", [integrators.euler_step, integrators.rk4_step, integrators.velocity_verlet_step])
 def test_nonfinite_dt_raises(step):
     with pytest.raises(ValueError):
         step(np.array([R0, 0.0, 0.0, V0]), float("nan"))
@@ -210,3 +210,102 @@ def test_euler_orbit_eventually_unstable():
     r_final = math.hypot(state[0], state[1])
     # Euler is only first order; radius should have drifted measurably.
     assert abs(r_final - R0) / R0 > 1e-4
+
+
+# --- Velocity Verlet method ---
+
+def test_velocity_verlet_position_and_velocity_update():
+    """Verify exact Velocity Verlet position and velocity update equations."""
+    state = np.array([R0, 0.0, 0.0, V0])
+    dt = 10.0
+    a0 = np.array(physics.gravitational_acceleration((R0, 0.0)), dtype=float)
+    r1_expected = state[:2] + state[2:] * dt + 0.5 * a0 * (dt ** 2)
+    a1_expected = np.array(
+        physics.gravitational_acceleration((r1_expected[0], r1_expected[1])),
+        dtype=float,
+    )
+    v1_expected = state[2:] + 0.5 * (a0 + a1_expected) * dt
+
+    new_state, a1 = integrators.velocity_verlet_step_with_accel(state, dt)
+    np.testing.assert_allclose(new_state[:2], r1_expected, rtol=1e-14)
+    np.testing.assert_allclose(new_state[2:], v1_expected, rtol=1e-14)
+    np.testing.assert_allclose(a1, a1_expected, rtol=1e-14)
+
+    # Standalone velocity_verlet_step must match identically.
+    standalone = integrators.velocity_verlet_step(state, dt)
+    np.testing.assert_allclose(standalone, new_state, rtol=1e-14)
+
+
+def test_velocity_verlet_reuses_acceleration_without_recalculation(monkeypatch):
+    """Multi-step integration with accel reuse evaluates acceleration once/step."""
+    calls = 0
+    orig = integrators.gravitational_acceleration
+
+    def counting_accel(r_vec, mu=physics.MU):
+        nonlocal calls
+        calls += 1
+        return orig(r_vec, mu=mu)
+
+    monkeypatch.setattr(integrators, "gravitational_acceleration", counting_accel)
+
+    state = np.array([R0, 0.0, 0.0, V0])
+    dt = 10.0
+    n_steps = 5
+    accel = None
+    for _ in range(n_steps):
+        state, accel = integrators.velocity_verlet_step_with_accel(
+            state, dt, accel=accel
+        )
+    # 1 initial evaluation + 1 per step = n_steps + 1 total evaluations.
+    assert calls == n_steps + 1
+
+
+def test_velocity_verlet_zero_radius_raises():
+    """Zero orbital radius must raise ValueError."""
+    with pytest.raises(ValueError):
+        integrators.velocity_verlet_step(np.array([0.0, 0.0, 0.0, V0]), 1.0)
+
+
+def test_velocity_verlet_invalid_shape_raises():
+    """Non-(4,) state vectors must raise ValueError."""
+    with pytest.raises(ValueError):
+        integrators.velocity_verlet_step(np.array([R0, 0.0, 0.0]), 1.0)
+
+
+def test_velocity_verlet_circular_orbit_and_analytical_agreement():
+    """Velocity Verlet remains finite, circular, and agrees with exact solution."""
+    period = physics.orbital_period(R0)
+    dt = 1.0
+    n_steps = int(round(period / dt))
+    state = np.array([R0, 0.0, 0.0, V0])
+    accel = None
+    for _ in range(n_steps):
+        state, accel = integrators.velocity_verlet_step_with_accel(
+            state, dt, accel=accel
+        )
+        assert np.all(np.isfinite(state))
+        r = math.hypot(state[0], state[1])
+        assert abs(r - R0) / R0 < 1e-6
+
+    exact = circular_state(n_steps * dt)
+    pos_err = math.hypot(state[0] - exact[0], state[1] - exact[1])
+    assert pos_err < 25.0  # ~18 m (~2.7e-6 relative) after 1 orbit at dt=1 s
+
+
+def test_velocity_verlet_second_order_convergence():
+    """Verify second-order global error scaling O(dt^2)."""
+    total_time = 600.0
+    dts = [4.0, 2.0, 1.0]
+    exact = circular_state(total_time)
+    errors = []
+    for dt in dts:
+        final = _integrate(
+            integrators.velocity_verlet_step,
+            [R0, 0.0, 0.0, V0],
+            total_time,
+            dt,
+        )
+        errors.append(float(np.max(np.abs(final - exact))))
+    ratios = [errors[i] / errors[i + 1] for i in range(len(errors) - 1)]
+    orders = [math.log2(r) for r in ratios]
+    assert all(1.8 < o < 2.2 for o in orders), f"Expected order ~2, got {orders}"
