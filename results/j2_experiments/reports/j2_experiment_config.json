@@ -1,0 +1,26 @@
+{
+  "eccentricities": [
+    0.1,
+    0.3
+  ],
+  "inclinations_deg": [
+    30.0,
+    45.0,
+    63.435,
+    90.0
+  ],
+  "fixed_dts_s": [
+    30.0,
+    10.0,
+    5.0
+  ],
+  "rk45_rtols": [
+    1e-06,
+    1e-08,
+    1e-10
+  ],
+  "n_periods": 50,
+  "init_raan_deg": 25.0,
+  "init_argp_deg": 40.0,
+  "total_runs": 99
+}

@@ -239,10 +239,16 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
-    if "--convergence" in sys.argv:
-        import convergence
-        convergence.run_all()
-    if "--comparison" in sys.argv:
-        import integrator_comparison
-        integrator_comparison.run_experiment()
+    if "--j2" in sys.argv:
+        import j2_experiments
+        import j2_visualization
+        rows, outputs = j2_experiments.run_all_j2_experiments(verbose=True)
+        j2_visualization.generate_all_j2_plots(rows, outputs)
+    else:
+        main()
+        if "--convergence" in sys.argv:
+            import convergence
+            convergence.run_all()
+        if "--comparison" in sys.argv:
+            import integrator_comparison
+            integrator_comparison.run_experiment()

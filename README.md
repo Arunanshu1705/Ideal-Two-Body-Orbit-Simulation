@@ -256,7 +256,26 @@ estimate) — on identical initial conditions over two orbital periods.
 
 Run with `python main.py --comparison`.
 
-## 16. Limitations and future improvements
+## 16. 3D J2 perturbation extension (Stage 4)
+
+The 3-D J2 extension (`physics_3d.py`, `orbits_3d.py`, `integrators_3d.py`,
+`j2_analysis.py`, `j2_experiments.py`, `j2_visualization.py`) models
+three-dimensional inclined circular and elliptical satellite orbits under
+Newtonian gravity plus Earth's second zonal harmonic oblateness term
+($J_2 = 1.08263 \times 10^{-3}$).
+
+- **Installation:** `pip install -r requirements.txt` (requires `numpy`,
+  `scipy>=1.10`, `matplotlib`, `pytest`).
+- **Run original 2-D simulation:** `python main.py` (or `python main.py --convergence`,
+  `python main.py --comparison`).
+- **Run 3-D J2 simulation:** `python main.py --j2` (or `python j2_experiments.py`).
+- **Physical model:** 6-D Cartesian state `[x, y, z, vx, vy, vz]` in SI units
+  with conservative J2 potential $U(r,z) = -\frac{\mu}{r}[1 - J_2 (R_E/r)^2 P_2(z/r)]$,
+  preserving total mechanical energy $\varepsilon$ and axial angular momentum $h_z = x v_y - y v_x$.
+- **Generated outputs:** Saved under `results/j2_experiments/{csv,plots,reports}/`
+  and documented in `J2_PERTURBATION_REPORT.md` without modifying existing 2-D results.
+
+## 17. Limitations and future improvements
 
 Limitations:
 
