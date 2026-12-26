@@ -142,14 +142,15 @@ Python 3.10+ required.
 pip install -r requirements.txt
 ```
 
-Dependencies: `numpy`, `matplotlib`, `pytest` — nothing else.
+Dependencies: `numpy`, `matplotlib`, `pytest`, `scipy` — nothing else.
 
 ## 11. Execution
 
 ```bash
-python main.py                 # simulation + analysis + plots
-python main.py --convergence   # additionally run the Phase-6 study
-pytest tests/                  # run the test suite (79 tests)
+python main.py                    # simulation + analysis + plots
+python main.py --convergence      # additionally run the convergence study
+python main.py --comparison       # additionally run the integrator benchmark
+pytest tests/                     # run the test suite (95 tests)
 ```
 
 `main.py` validates the initial conditions, runs both integrators over two
@@ -166,17 +167,23 @@ Ideal-Two-Body-Orbit-Simulation/
 |-- integrators.py        euler_step, rk4_step, derivatives
 |-- analysis.py           Energy/angular-momentum analysis + CSV outputs
 |-- visualization.py      Matplotlib figures (300 DPI PNG)
-|-- convergence.py        dt-sweep, error metrics, convergence orders
-|-- requirements.txt      numpy, matplotlib, pytest
+|-- convergence.py        dt-sweep, error metrics, convergence orders,
+|                         accuracy figures
+|-- integrator_comparison.py  Research benchmark: Euler vs RK4 vs adaptive
+|                         Dormand-Prince RK45 (SciPy solve_ivp)
+|-- INTEGRATOR_COMPARISON_REPORT.md  Full research report
+|-- requirements.txt      numpy, matplotlib, pytest, scipy
 |-- README.md             This file
-|-- tests/                79 automated tests across 6 modules
+|-- tests/                95 automated tests across 7 modules
 `-- results/              Generated outputs
     |-- euler_traj.csv, rk4_traj.csv          trajectories (time,x,y,vx,vy)
     |-- energy_analysis.csv                  epsilon and E vs time
     |-- angular_momentum_analysis.csv        h and L vs time
     |-- conservation_summary.csv             per-integrator error metrics
     |-- plots/                               5 publication figures
-    `-- convergence/                         sweep CSVs + 6 study figures
+    |-- convergence/                         sweep CSVs + 6 study figures
+    `-- integrator_comparison/               benchmark CSVs, 11 figures,
+                                             environment/config JSON
 ```
 
 ## 13. Generated plots and their interpretation
@@ -223,7 +230,33 @@ with dt (2.7% at 1 s → 45% at 60 s); RK4 grows as dt⁴ (1e-14 → 5e-7).
 At dt = 60 s RK4 still beats Euler at dt = 1 s by ~5 orders of magnitude —
 method order dominates step size for this problem.
 
-## 15. Limitations and future improvements
+## 15. Integrator comparison research stage
+
+`integrator_comparison.py` benchmarks three methods — explicit Euler,
+classical RK4, and adaptive Dormand–Prince RK45 (`scipy.integrate.solve_ivp`,
+method `"RK45"`, fifth-order propagation with embedded fourth-order error
+estimate) — on identical initial conditions over two orbital periods.
+
+- **Experiments** (settings in `config.py`, `COMPARISON_*`): fixed steps
+  dt ∈ {60, 30, 10, 5, 1} s; RK45 rtol ∈ {1e-6, 1e-8, 1e-10} with
+  component-wise `atol_i = rtol·[r0, r0, v0, v0]`; 1 warm-up + 5 timed
+  repetitions per config (`time.perf_counter`, integration only).
+- **Metrics**: max/RMS/final absolute & relative position/velocity errors
+  and phase error vs. the analytic circular orbit; max/RMS/final relative
+  energy & angular-momentum errors plus signed energy drift; step counts,
+  function evaluations, runtimes (median/mean/std); accuracy-vs-runtime
+  threshold table.
+- **Headline findings** (details in `INTEGRATOR_COMPARISON_REPORT.md`):
+  RK45 rtol=1e-10 reaches ~9e-9 max relative position error in ~33 ms;
+  RK4 dt=10 s reaches ~5e-9 in ~37 ms; Euler cannot meet any threshold
+  below 100% relative position error. RK45's rejected-step count is not
+  exposed by `solve_ivp` and is reported as unavailable.
+- **Outputs**: `results/integrator_comparison/{csv,plots,reports}/` —
+  7 CSVs, 11 figures, environment + experiment-config JSON.
+
+Run with `python main.py --comparison`.
+
+## 16. Limitations and future improvements
 
 Limitations:
 
@@ -232,14 +265,14 @@ Limitations:
   necessary but the dynamics are integrable.
 - Circular reference orbit only; elliptical orbits would exercise the
   integrators more strongly (varying curvature, periapsis passages).
-- Fixed-step integration; no adaptive step-size control.
+- Fixed-step integration for the baseline runs; the research stage adds
+  adaptive RK45 but no symplectic integrator.
 - Explicit Euler is included for comparison/education, not production use.
 
 Future improvements:
 
 - Velocity Verlet / leapfrog (symplectic) integrator for genuine long-term
   energy conservation.
-- Adaptive RK45 (e.g., `scipy.solve_ivp`) with error control.
 - Elliptical-orbit scenarios and initial-condition sweeps.
 - Animation or interactive exploration (e.g., `matplotlib.animation`).
 - Relativistic or J2 perturbation terms as optional physics modules.

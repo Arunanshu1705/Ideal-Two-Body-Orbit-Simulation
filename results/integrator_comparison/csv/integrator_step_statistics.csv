@@ -1,0 +1,14 @@
+method,config,n_points,n_accepted_steps,nfev,rejected_steps,mean_step_s
+euler,dt=60s,186,185,185,unavailable,6.0000000000e+01
+rk4,dt=60s,186,185,740,unavailable,6.0000000000e+01
+euler,dt=30s,371,370,370,unavailable,3.0000000000e+01
+rk4,dt=30s,371,370,1480,unavailable,3.0000000000e+01
+euler,dt=10s,1110,1109,1109,unavailable,1.0000000000e+01
+rk4,dt=10s,1110,1109,4436,unavailable,1.0000000000e+01
+euler,dt=5s,2219,2218,2218,unavailable,5.0000000000e+00
+rk4,dt=5s,2219,2218,8872,unavailable,5.0000000000e+00
+euler,dt=1s,11091,11090,11090,unavailable,1.0000000000e+00
+rk4,dt=1s,11091,11090,44360,unavailable,1.0000000000e+00
+rk45,rtol=1e-06,48,47,284,unavailable,2.3595460922e+02
+rk45,rtol=1e-08,115,114,686,unavailable,9.7279531872e+01
+rk45,rtol=1e-10,283,282,1694,unavailable,3.9325768204e+01

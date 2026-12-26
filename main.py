@@ -243,3 +243,6 @@ if __name__ == "__main__":
     if "--convergence" in sys.argv:
         import convergence
         convergence.run_all()
+    if "--comparison" in sys.argv:
+        import integrator_comparison
+        integrator_comparison.run_experiment()
