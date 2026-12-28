@@ -13,11 +13,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Circle
-
-import analysis
-import orbits
-import symplectic_stability as ss
-from config import EARTH_RADIUS
+from orbit_sim.core import analysis
+from orbit_sim.core import orbits
+from orbit_sim.experiments import symplectic_stability as ss
+from orbit_sim.core.config import EARTH_RADIUS
 
 PLOTS_DIR = ss.PLOTS_DIR
 M_TO_KM = 1.0e-3

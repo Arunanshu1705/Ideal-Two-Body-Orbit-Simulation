@@ -13,11 +13,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.interpolate import CubicHermiteSpline
-
-import integrators_3d as i3d
-import j2_analysis as j2a
-import j2_experiments as j2e
-from config import EARTH_RADIUS
+from orbit_sim.three_dimensional import integrators_3d as i3d
+from orbit_sim.perturbations import j2_analysis as j2a
+from orbit_sim.experiments import j2_experiments as j2e
+from orbit_sim.core.config import EARTH_RADIUS
 
 PLOTS_DIR = j2e.PLOTS_DIR
 M_TO_KM = 1.0e-3

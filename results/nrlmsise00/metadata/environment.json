@@ -1,0 +1,8 @@
+{
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy_version": "2.5.5",
+  "scipy_version": "1.18.1",
+  "nrlmsise00_package": "0.1.2",
+  "nrlmsise00_model": "NRLMSISE-00 (Picone et al., 2002) via nrlmsise00"
+}

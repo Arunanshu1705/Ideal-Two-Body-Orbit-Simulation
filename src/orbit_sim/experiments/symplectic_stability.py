@@ -25,15 +25,14 @@ from pathlib import Path
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.interpolate import CubicHermiteSpline, CubicSpline
+from orbit_sim.core import analysis
+from orbit_sim.core import integrators
+from orbit_sim import main
+from orbit_sim.core import orbits
+from orbit_sim.core import physics
+from orbit_sim.core.config import EARTH_RADIUS
 
-import analysis
-import integrators
-import main
-import orbits
-import physics
-from config import EARTH_RADIUS
-
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR = Path(__file__).resolve().parents[3] / "results"
 SYMP_DIR = RESULTS_DIR / "symplectic_stability"
 CSV_DIR = SYMP_DIR / "csv"
 TRAJ_DIR = CSV_DIR / "trajectories"
@@ -592,6 +591,6 @@ def run_all_experiments(verbose=True):
 
 if __name__ == "__main__":
     metrics, benchmarks, outputs = run_all_experiments(verbose=True)
-    import symplectic_plots
+    from orbit_sim.visualization import symplectic_plots
     plots = symplectic_plots.generate_all_plots(metrics, outputs)
     print(f"Generated {len(plots)} plots under {PLOTS_DIR}")

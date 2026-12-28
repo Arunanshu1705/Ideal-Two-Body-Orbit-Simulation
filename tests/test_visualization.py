@@ -5,12 +5,11 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-
-import integrators
-import main
-import physics
-import visualization
-from config import INITIAL_RADIUS
+from orbit_sim.core import integrators
+from orbit_sim import main
+from orbit_sim.core import physics
+from orbit_sim.visualization import visualization
+from orbit_sim.core.config import INITIAL_RADIUS
 
 PLOT_DIR = main.RESULTS_DIR / "test_plots"
 

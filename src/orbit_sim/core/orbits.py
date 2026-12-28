@@ -9,9 +9,8 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
-
-import physics
-from config import EARTH_RADIUS, INITIAL_ALTITUDE, INITIAL_RADIUS
+from orbit_sim.core import physics
+from orbit_sim.core.config import EARTH_RADIUS, INITIAL_ALTITUDE, INITIAL_RADIUS
 
 ECCENTRICITIES = (0.0, 0.2, 0.5, 0.7)
 

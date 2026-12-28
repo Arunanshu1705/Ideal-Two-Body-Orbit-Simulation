@@ -15,9 +15,8 @@ from dataclasses import dataclass
 
 import numpy as np
 from scipy.integrate import solve_ivp
-
-import physics_3d as p3d
-from config import EARTH_RADIUS
+from orbit_sim.three_dimensional import physics_3d as p3d
+from orbit_sim.core.config import EARTH_RADIUS
 
 
 @dataclass

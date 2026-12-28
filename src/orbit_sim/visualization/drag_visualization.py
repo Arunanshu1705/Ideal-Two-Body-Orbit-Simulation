@@ -14,11 +14,10 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
-
-import atmosphere as atm
-import drag_experiments as de
-import drag_physics as dp
-from config import EARTH_RADIUS
+from orbit_sim.atmospheres import atmosphere as atm
+from orbit_sim.experiments import drag_experiments as de
+from orbit_sim.perturbations import drag_physics as dp
+from orbit_sim.core.config import EARTH_RADIUS
 
 PLOTS_DIR = de.PLOTS_DIR
 M_TO_KM = 1.0e-3

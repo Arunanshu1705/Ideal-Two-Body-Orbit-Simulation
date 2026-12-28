@@ -3,10 +3,9 @@
 import math
 
 import numpy as np
-
-import orbits_3d as o3d
-import physics_3d as p3d
-from config import EARTH_RADIUS
+from orbit_sim.three_dimensional import orbits_3d as o3d
+from orbit_sim.three_dimensional import physics_3d as p3d
+from orbit_sim.core.config import EARTH_RADIUS
 
 RAD_S_TO_DEG_DAY = (180.0 / math.pi) * 86400.0
 

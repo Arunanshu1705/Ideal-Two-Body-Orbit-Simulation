@@ -4,15 +4,14 @@ import math
 
 import numpy as np
 import pytest
-
-import atmosphere as atm
-import drag_analysis as da
-import drag_physics as dp
-import integrators_3d as i3d
-import integrators_drag as idrag
-import orbits_3d as o3d
-import physics_3d as p3d
-from config import EARTH_RADIUS, INITIAL_ALTITUDE
+from orbit_sim.atmospheres import atmosphere as atm
+from orbit_sim.perturbations import drag_analysis as da
+from orbit_sim.perturbations import drag_physics as dp
+from orbit_sim.three_dimensional import integrators_3d as i3d
+from orbit_sim.integrators import integrators_drag as idrag
+from orbit_sim.three_dimensional import orbits_3d as o3d
+from orbit_sim.three_dimensional import physics_3d as p3d
+from orbit_sim.core.config import EARTH_RADIUS, INITIAL_ALTITUDE
 
 
 # --- Phase 1: Atmospheric Model ---

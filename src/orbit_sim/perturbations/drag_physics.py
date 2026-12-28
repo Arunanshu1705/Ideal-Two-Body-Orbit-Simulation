@@ -11,10 +11,9 @@ Assumptions:
 from dataclasses import dataclass, asdict
 
 import numpy as np
-
-import atmosphere as atm
-import physics_3d as p3d
-from config import EARTH_RADIUS, SATELLITE_MASS
+from orbit_sim.atmospheres import atmosphere as atm
+from orbit_sim.three_dimensional import physics_3d as p3d
+from orbit_sim.core.config import EARTH_RADIUS, SATELLITE_MASS
 
 OMEGA_EARTH = 7.2921159e-5  # rad/s (sidereal Earth rotation rate)
 
@@ -92,8 +91,18 @@ def drag_acceleration_3d(
     sat_config=None,
     r_e=EARTH_RADIUS,
     omega_e=OMEGA_EARTH,
+    atmosphere_fn=None,
+    t=0.0,
 ):
-    """Aerodynamic drag acceleration a_drag = -0.5 * rho * Cd * (A/m) * |v_rel| * v_rel (m/s^2)."""
+    """Aerodynamic drag acceleration a_drag = -0.5 * rho * Cd * (A/m) * |v_rel| * v_rel (m/s^2).
+
+    Density source:
+        - ``atmosphere_fn(t, r_vec) -> rho [kg/m^3]`` if provided
+          (e.g. NRLMSISE00AtmosphereProvider.density; t in seconds since
+          the provider's epoch, r_vec the ECI position).
+        - otherwise ``atm_config`` via ``atmosphere.atmospheric_density``
+          evaluated at geometric altitude |r| - r_e (Stage-5 behaviour).
+    """
     r = _validate_vec3(r_vec, "r_vec")
     r_norm = float(np.linalg.norm(r))
     if r_norm == 0.0:
@@ -101,7 +110,7 @@ def drag_acceleration_3d(
 
     if sat_config is None:
         sat_config = SatelliteDragConfig()
-    if atm_config is None:
+    if atm_config is None and atmosphere_fn is None:
         atm_config = atm.get_atmosphere_config("nominal")
 
     v_rel = relative_velocity_3d(r, v_vec, omega_e=omega_e)
@@ -109,8 +118,11 @@ def drag_acceleration_3d(
     if v_rel_mag == 0.0 or sat_config.cd == 0.0 or sat_config.area_m2 == 0.0:
         return np.zeros(3, dtype=float)
 
-    altitude_m = r_norm - float(r_e)
-    rho = atm.atmospheric_density(altitude_m, config=atm_config)
+    if atmosphere_fn is not None:
+        rho = float(atmosphere_fn(float(t), r))
+    else:
+        altitude_m = r_norm - float(r_e)
+        rho = atm.atmospheric_density(altitude_m, config=atm_config)
     factor = -0.5 * rho * sat_config.cd * sat_config.area_to_mass_m2_kg * v_rel_mag
     return factor * v_rel
 
@@ -126,6 +138,8 @@ def total_acceleration_3d_with_drag(
     atm_config=None,
     sat_config=None,
     omega_e=OMEGA_EARTH,
+    atmosphere_fn=None,
+    t=0.0,
 ):
     """Combined 3-D acceleration: a_gravity + (a_J2) + (a_drag)."""
     acc = p3d.newtonian_acceleration_3d(r_vec, mu=mu)
@@ -139,5 +153,7 @@ def total_acceleration_3d_with_drag(
             sat_config=sat_config,
             r_e=r_e,
             omega_e=omega_e,
+            atmosphere_fn=atmosphere_fn,
+            t=t,
         )
     return acc

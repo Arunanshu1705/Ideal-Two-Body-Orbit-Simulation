@@ -7,14 +7,13 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-
-import convergence
-import main
-import orbits
-import physics
-import symplectic_plots
-import symplectic_stability as ss
-from config import EARTH_RADIUS, INITIAL_RADIUS
+from orbit_sim.experiments import convergence
+from orbit_sim import main
+from orbit_sim.core import orbits
+from orbit_sim.core import physics
+from orbit_sim.visualization import symplectic_plots
+from orbit_sim.experiments import symplectic_stability as ss
+from orbit_sim.core.config import EARTH_RADIUS, INITIAL_RADIUS
 
 
 # --- Elliptical orbit scenarios & Keplerian reference ---

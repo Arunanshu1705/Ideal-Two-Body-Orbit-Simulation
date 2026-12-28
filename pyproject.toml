@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ideal-two-body-orbit-simulation"
+version = "1.0.0"
+description = "Newtonian two-body orbit simulation with J2, drag, and NRLMSISE-00 atmosphere (Stages 1-6)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "scipy>=1.10",
+    "nrlmsise00==0.1.2",
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

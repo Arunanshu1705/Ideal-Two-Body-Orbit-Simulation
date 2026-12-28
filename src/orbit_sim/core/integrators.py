@@ -24,7 +24,7 @@ duplicated.
 
 import numpy as np
 
-from physics import MU, gravitational_acceleration
+from orbit_sim.core.physics import MU, gravitational_acceleration
 
 
 def derivatives(state, mu=MU):

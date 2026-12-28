@@ -20,11 +20,10 @@ matplotlib.use("Agg")  # headless backend; safe for CLI/CI
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Circle
+from orbit_sim.core import analysis
+from orbit_sim.core.config import EARTH_RADIUS
 
-import analysis
-from config import EARTH_RADIUS
-
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR = Path(__file__).resolve().parents[3] / "results"
 PLOTS_DIR = RESULTS_DIR / "plots"
 
 M_TO_KM = 1.0e-3

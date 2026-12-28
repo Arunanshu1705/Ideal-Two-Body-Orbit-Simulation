@@ -2,12 +2,11 @@
 
 import numpy as np
 import pytest
-
-import convergence
-import integrators
-import main
-import physics
-from config import INITIAL_RADIUS
+from orbit_sim.experiments import convergence
+from orbit_sim.core import integrators
+from orbit_sim import main
+from orbit_sim.core import physics
+from orbit_sim.core.config import INITIAL_RADIUS
 
 
 # --- Analytic solution ---

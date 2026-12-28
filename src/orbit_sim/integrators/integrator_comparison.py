@@ -33,14 +33,13 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
-
-import analysis
-import convergence
-import integrators
-import main
-import physics
-import visualization as viz
-from config import (
+from orbit_sim.core import analysis
+from orbit_sim.experiments import convergence
+from orbit_sim.core import integrators
+from orbit_sim import main
+from orbit_sim.core import physics
+from orbit_sim.visualization import visualization as viz
+from orbit_sim.core.config import (
     COMPARISON_ERROR_THRESHOLDS,
     COMPARISON_FIXED_STEP_DTS,
     COMPARISON_N_REPEATS,
@@ -49,7 +48,7 @@ from config import (
     INITIAL_RADIUS,
 )
 
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR = Path(__file__).resolve().parents[3] / "results"
 IC_DIR = RESULTS_DIR / "integrator_comparison"
 CSV_DIR = IC_DIR / "csv"
 PLOTS_DIR = IC_DIR / "plots"

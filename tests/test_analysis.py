@@ -4,12 +4,11 @@ import math
 
 import numpy as np
 import pytest
-
-import analysis
-import integrators
-import main
-import physics
-from config import EARTH_MASS, INITIAL_RADIUS, SATELLITE_MASS
+from orbit_sim.core import analysis
+from orbit_sim.core import integrators
+from orbit_sim import main
+from orbit_sim.core import physics
+from orbit_sim.core.config import EARTH_MASS, INITIAL_RADIUS, SATELLITE_MASS
 
 V0 = physics.circular_orbital_velocity(INITIAL_RADIUS)
 

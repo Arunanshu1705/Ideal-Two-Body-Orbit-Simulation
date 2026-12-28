@@ -1,9 +1,8 @@
 """Tests for initial conditions derived from config.py."""
 
 import math
-
-import physics
-from config import EARTH_RADIUS, INITIAL_ALTITUDE, INITIAL_RADIUS, SATELLITE_MASS
+from orbit_sim.core import physics
+from orbit_sim.core.config import EARTH_RADIUS, INITIAL_ALTITUDE, INITIAL_RADIUS, SATELLITE_MASS
 
 
 def test_initial_radius_above_surface():
@@ -34,6 +33,6 @@ def test_two_dimensional_state_vector_shape():
 
 def test_satellite_mass_is_point_mass_approximation():
     """Satellite mass must be far below Earth mass (point-mass regime)."""
-    from config import EARTH_MASS
+    from orbit_sim.core.config import EARTH_MASS
 
     assert SATELLITE_MASS / EARTH_MASS < 1e-10

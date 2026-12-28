@@ -25,14 +25,13 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
+from orbit_sim.core import analysis
+from orbit_sim.core import integrators
+from orbit_sim.core import physics
+from orbit_sim.visualization import visualization as viz
+from orbit_sim.core.config import INITIAL_RADIUS
 
-import analysis
-import integrators
-import physics
-import visualization as viz
-from config import INITIAL_RADIUS
-
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR = Path(__file__).resolve().parents[3] / "results"
 CONV_DIR = RESULTS_DIR / "convergence"
 
 # Required sensitivity sweep (seconds).
@@ -96,7 +95,7 @@ def sweep_metrics(result):
 
 def run_sweep(dts=SWEEP_DTS, periods=2.0, r0=INITIAL_RADIUS, verbose=False):
     """Run every integrator at every time step; return list of row dicts."""
-    import main  # local import: main imports visualization only, no cycle
+    from orbit_sim import main  # local import: no cycle
 
     state0 = main.initial_state()
     duration = periods * physics.orbital_period(r0)
@@ -126,8 +125,7 @@ def convergence_orders(dts=CONVERGENCE_DTS, periods=1.0,
     Fits log(error) = p*log(dt) + c by least squares over the refinement
     sequence and returns the slope p (expected ~1 for Euler, ~4 for RK4).
     """
-    import main
-
+    from orbit_sim import main
     state0 = main.initial_state()
     duration = periods * physics.orbital_period(INITIAL_RADIUS)
     out = {}
@@ -281,8 +279,7 @@ def plot_accuracy_vs_cost(rows, path=None):
 
 def run_all(periods=2.0, verbose=True):
     """Execute the full Phase-6 study: sweep, orders, figures, CSVs."""
-    import main
-
+    from orbit_sim import main
     if verbose:
         print("Phase 6: time-step sensitivity sweep")
     rows = run_sweep(periods=periods, verbose=verbose)

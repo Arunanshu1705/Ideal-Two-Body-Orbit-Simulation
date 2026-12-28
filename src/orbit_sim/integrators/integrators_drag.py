@@ -18,10 +18,9 @@ from dataclasses import dataclass
 
 import numpy as np
 from scipy.integrate import solve_ivp
-
-import drag_physics as dp
-import physics_3d as p3d
-from config import EARTH_RADIUS
+from orbit_sim.perturbations import drag_physics as dp
+from orbit_sim.three_dimensional import physics_3d as p3d
+from orbit_sim.core.config import EARTH_RADIUS
 
 
 @dataclass
@@ -59,8 +58,14 @@ def derivatives_drag(
     atm_config=None,
     sat_config=None,
     omega_e=dp.OMEGA_EARTH,
+    atmosphere_fn=None,
+    t=0.0,
 ):
-    """Compute dy/dt = [vx, vy, vz, ax, ay, az] for 6-D state with drag."""
+    """Compute dy/dt = [vx, vy, vz, ax, ay, az] for 6-D state with drag.
+
+    ``t`` is the simulation time in seconds (used only when a time-dependent
+    ``atmosphere_fn`` provider is supplied).
+    """
     y = p3d.validate_state_3d(state)
     acc = dp.total_acceleration_3d_with_drag(
         y[:3],
@@ -73,29 +78,35 @@ def derivatives_drag(
         atm_config=atm_config,
         sat_config=sat_config,
         omega_e=omega_e,
+        atmosphere_fn=atmosphere_fn,
+        t=t,
     )
     return np.concatenate([y[3:], acc])
 
 
-def euler_step_drag(state, dt, **kw):
+def euler_step_drag(state, dt, t=0.0, **kw):
     """First-order explicit Euler step for gravity + J2 + drag."""
     dt = _validate_dt(dt)
     y = p3d.validate_state_3d(state)
     if dt == 0.0:
         return y.copy()
-    return y + dt * derivatives_drag(y, **kw)
+    return y + dt * derivatives_drag(y, t=t, **kw)
 
 
-def rk4_step_drag(state, dt, **kw):
-    """Classical fourth-order Runge-Kutta step for gravity + J2 + drag."""
+def rk4_step_drag(state, dt, t=0.0, **kw):
+    """Classical fourth-order Runge-Kutta step for gravity + J2 + drag.
+
+    Stage times t, t+dt/2, t+dt/2, t+dt are passed to the RHS so that
+    time-dependent atmosphere providers see the correct evaluation time.
+    """
     dt = _validate_dt(dt)
     y = p3d.validate_state_3d(state)
     if dt == 0.0:
         return y.copy()
-    k1 = derivatives_drag(y, **kw)
-    k2 = derivatives_drag(y + 0.5 * dt * k1, **kw)
-    k3 = derivatives_drag(y + 0.5 * dt * k2, **kw)
-    k4 = derivatives_drag(y + dt * k3, **kw)
+    k1 = derivatives_drag(y, t=t, **kw)
+    k2 = derivatives_drag(y + 0.5 * dt * k1, t=t + 0.5 * dt, **kw)
+    k3 = derivatives_drag(y + 0.5 * dt * k2, t=t + 0.5 * dt, **kw)
+    k4 = derivatives_drag(y + dt * k3, t=t + dt, **kw)
     return y + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
 
 
@@ -113,6 +124,7 @@ def simulate_fixed_drag(
     atm_config=None,
     sat_config=None,
     omega_e=dp.OMEGA_EARTH,
+    atmosphere_fn=None,
     name=None,
 ):
     """Run fixed-step integration ('euler' or 'rk4') for gravity + J2 + drag."""
@@ -154,10 +166,12 @@ def simulate_fixed_drag(
         atm_config=atm_config,
         sat_config=sat_config,
         omega_e=omega_e,
+        atmosphere_fn=atmosphere_fn,
     )
 
     for i in range(1, n_steps + 1):
-        state = step_fn(state, dt, **kw)
+        t_i = times[i - 1]
+        state = step_fn(state, dt, t=t_i, **kw)
         if not np.all(np.isfinite(state)):
             raise FloatingPointError(f"{method}: non-finite state at step {i}")
         times[i] = i * dt
@@ -192,6 +206,7 @@ def simulate_rk45_drag(
     atm_config=None,
     sat_config=None,
     omega_e=dp.OMEGA_EARTH,
+    atmosphere_fn=None,
     name=None,
 ):
     """Run adaptive Dormand-Prince RK45 for gravity + J2 + drag."""
@@ -210,7 +225,7 @@ def simulate_rk45_drag(
             [r_scale, r_scale, r_scale, v_scale, v_scale, v_scale], dtype=float
         )
 
-    def fun(_t, y):
+    def fun(t, y):
         return derivatives_drag(
             y,
             mu=mu,
@@ -221,6 +236,8 @@ def simulate_rk45_drag(
             atm_config=atm_config,
             sat_config=sat_config,
             omega_e=omega_e,
+            atmosphere_fn=atmosphere_fn,
+            t=t,
         )
 
     sol = solve_ivp(

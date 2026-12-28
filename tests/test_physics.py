@@ -3,9 +3,8 @@
 import math
 
 import pytest
-
-import physics
-from config import EARTH_MASS, EARTH_RADIUS, G, INITIAL_ALTITUDE, SATELLITE_MASS
+from orbit_sim.core import physics
+from orbit_sim.core.config import EARTH_MASS, EARTH_RADIUS, G, INITIAL_ALTITUDE, SATELLITE_MASS
 
 
 def test_mu_is_two_body():

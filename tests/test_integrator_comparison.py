@@ -2,13 +2,12 @@
 
 import numpy as np
 import pytest
-
-import integrator_comparison as ic
-import integrators
-import main
-import physics
-import convergence
-from config import INITIAL_RADIUS
+from orbit_sim.integrators import integrator_comparison as ic
+from orbit_sim.core import integrators
+from orbit_sim import main
+from orbit_sim.core import physics
+from orbit_sim.experiments import convergence
+from orbit_sim.core.config import INITIAL_RADIUS
 
 DURATION = 0.2 * physics.orbital_period(INITIAL_RADIUS)  # short: fast tests
 STATE0 = main.initial_state()
@@ -183,7 +182,7 @@ def test_csv_outputs(tmp_path=None):
     """Small end-to-end run with reduced configs; verify CSV structure."""
     out = main.RESULTS_DIR / "ic_test"
     try:
-        import integrator_comparison as icm
+        from orbit_sim.integrators import integrator_comparison as icm
         old = (icm.CSV_DIR, icm.PLOTS_DIR, icm.REPORTS_DIR)
         icm.CSV_DIR = out / "csv"
         icm.PLOTS_DIR = out / "plots"

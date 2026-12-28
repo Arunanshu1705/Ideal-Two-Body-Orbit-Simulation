@@ -18,14 +18,13 @@ import time
 from pathlib import Path
 
 import numpy as np
+from orbit_sim.three_dimensional import integrators_3d as i3d
+from orbit_sim.perturbations import j2_analysis as j2a
+from orbit_sim.three_dimensional import orbits_3d as o3d
+from orbit_sim.three_dimensional import physics_3d as p3d
+from orbit_sim.core.config import EARTH_RADIUS, INITIAL_ALTITUDE
 
-import integrators_3d as i3d
-import j2_analysis as j2a
-import orbits_3d as o3d
-import physics_3d as p3d
-from config import EARTH_RADIUS, INITIAL_ALTITUDE
-
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR = Path(__file__).resolve().parents[3] / "results"
 J2_DIR = RESULTS_DIR / "j2_experiments"
 CSV_DIR = J2_DIR / "csv"
 TRAJ_DIR = CSV_DIR / "trajectories"
@@ -303,6 +302,6 @@ def run_all_j2_experiments(verbose=True):
 
 if __name__ == "__main__":
     rows, outputs = run_all_j2_experiments(verbose=True)
-    import j2_visualization as j2v
+    from orbit_sim.visualization import j2_visualization as j2v
     plots = j2v.generate_all_j2_plots(rows, outputs)
     print(f"Generated {len(plots)} Stage-4 J2 plots under {PLOTS_DIR}")

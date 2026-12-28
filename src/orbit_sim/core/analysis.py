@@ -29,10 +29,10 @@ from pathlib import Path
 
 import numpy as np
 
-from config import EARTH_MASS, SATELLITE_MASS
-from physics import MU
+from orbit_sim.core.config import EARTH_MASS, SATELLITE_MASS
+from orbit_sim.core.physics import MU
 
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR = Path(__file__).resolve().parents[3] / "results"
 
 MU_RED = EARTH_MASS * SATELLITE_MASS / (EARTH_MASS + SATELLITE_MASS)  # kg
 

@@ -4,14 +4,13 @@ import math
 
 import numpy as np
 import pytest
-
-import integrators_3d as i3d
-import j2_analysis as j2a
-import orbits
-import orbits_3d as o3d
-import physics
-import physics_3d as p3d
-from config import EARTH_RADIUS, INITIAL_RADIUS
+from orbit_sim.three_dimensional import integrators_3d as i3d
+from orbit_sim.perturbations import j2_analysis as j2a
+from orbit_sim.core import orbits
+from orbit_sim.three_dimensional import orbits_3d as o3d
+from orbit_sim.core import physics
+from orbit_sim.three_dimensional import physics_3d as p3d
+from orbit_sim.core.config import EARTH_RADIUS, INITIAL_RADIUS
 
 
 # --- Phase 1: 3D Physics & J2 Potential ---

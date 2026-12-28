@@ -18,16 +18,15 @@ import time
 from pathlib import Path
 
 import numpy as np
+from orbit_sim.atmospheres import atmosphere as atm
+from orbit_sim.perturbations import drag_analysis as da
+from orbit_sim.perturbations import drag_physics as dp
+from orbit_sim.integrators import integrators_drag as idrag
+from orbit_sim.three_dimensional import orbits_3d as o3d
+from orbit_sim.three_dimensional import physics_3d as p3d
+from orbit_sim.core.config import EARTH_RADIUS, INITIAL_ALTITUDE
 
-import atmosphere as atm
-import drag_analysis as da
-import drag_physics as dp
-import integrators_drag as idrag
-import orbits_3d as o3d
-import physics_3d as p3d
-from config import EARTH_RADIUS, INITIAL_ALTITUDE
-
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+RESULTS_DIR = Path(__file__).resolve().parents[3] / "results"
 DRAG_DIR = RESULTS_DIR / "atmospheric_drag"
 CSV_DIR = DRAG_DIR / "csv"
 TRAJ_DIR = DRAG_DIR / "trajectories"
@@ -71,6 +70,7 @@ def run_one_drag_case(
     include_drag=True,
     atm_config=None,
     sat_config=None,
+    atmosphere_fn=None,
 ):
     """Run and time one Stage-5 simulation; return (res, analysis, row_dict)."""
     if atm_config is None:
@@ -92,6 +92,7 @@ def run_one_drag_case(
                 include_drag=include_drag,
                 atm_config=atm_config,
                 sat_config=sat_config,
+                atmosphere_fn=atmosphere_fn,
             )
         else:
             res = idrag.simulate_fixed_drag(
@@ -103,11 +104,13 @@ def run_one_drag_case(
                 include_drag=include_drag,
                 atm_config=atm_config,
                 sat_config=sat_config,
+                atmosphere_fn=atmosphere_fn,
             )
         runtime_s = time.perf_counter() - t0
 
         ana = da.analyze_drag_trajectory(
-            res, atm_config=atm_config, sat_config=sat_config
+            res, atm_config=atm_config, sat_config=sat_config,
+            atmosphere_fn=atmosphere_fn,
         )
         s = ana["summary"]
         row = {
@@ -203,12 +206,21 @@ def _save_traj_csv(ana, path):
             ])
 
 
-def run_all_drag_experiments(verbose=True):
+def run_all_drag_experiments(verbose=True, atmosphere="exponential"):
     """Run Phase 7 main matrix and Phase 8 sensitivity sweeps."""
     CSV_DIR.mkdir(parents=True, exist_ok=True)
     TRAJ_DIR.mkdir(parents=True, exist_ok=True)
     PLOTS_DIR.mkdir(parents=True, exist_ok=True)
     META_DIR.mkdir(parents=True, exist_ok=True)
+
+    atmosphere_fn = None
+    if atmosphere == "nrlmsise00":
+        from orbit_sim.atmospheres import atmosphere as _atm
+        from orbit_sim.experiments.nrlmsise_experiments import make_msis_config
+        atmosphere_fn = _atm.NRLMSISE00AtmosphereProvider(
+            make_msis_config(fixed_location=False)).density
+    elif atmosphere != "exponential":
+        raise ValueError(f"Unknown atmosphere {atmosphere!r}")
 
     main_rows = []
     outputs = {}  # keyed by descriptive tuple for plotting
@@ -247,6 +259,7 @@ def run_all_drag_experiments(verbose=True):
             m, val, scen, n_p,
             include_j2=inc_j2, include_drag=inc_drag,
             atm_config=atm_cfg, sat_config=sat_cfg,
+            atmosphere_fn=atmosphere_fn,
         )
         main_rows.append(row)
         if res is not None:
@@ -289,6 +302,7 @@ def run_all_drag_experiments(verbose=True):
         res, ana, row = run_one_drag_case(
             "rk45", 1e-8, sc, 50,
             include_j2=True, include_drag=True, atm_config=ac, sat_config=scfg,
+            atmosphere_fn=atmosphere_fn,
         )
         row["swept_param"] = param
         row["swept_value"] = pval
@@ -333,6 +347,6 @@ def run_all_drag_experiments(verbose=True):
 
 if __name__ == "__main__":
     m_rows, s_rows, outs = run_all_drag_experiments(verbose=True)
-    import drag_visualization as dv
+    from orbit_sim.visualization import drag_visualization as dv
     plots = dv.generate_all_drag_plots(m_rows, s_rows, outs)
     print(f"Generated {len(plots)} Stage-5 drag plots under {PLOTS_DIR}")

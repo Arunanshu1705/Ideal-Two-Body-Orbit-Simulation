@@ -2,3 +2,6 @@ numpy
 matplotlib
 pytest
 scipy>=1.10
+# Stage 6: empirical NRLMSISE-00 atmospheric density model.
+# Validated against nrlmsise00 0.1.2 (NRLMSISE-00.00, GTD7 implementation).
+nrlmsise00==0.1.2

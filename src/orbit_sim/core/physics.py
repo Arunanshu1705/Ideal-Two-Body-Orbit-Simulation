@@ -15,7 +15,7 @@ remaining indistinguishable from the restricted (mu = GM) approximation.
 
 import math
 
-from config import G, EARTH_MASS, SATELLITE_MASS
+from orbit_sim.core.config import G, EARTH_MASS, SATELLITE_MASS
 
 MU = G * (EARTH_MASS + SATELLITE_MASS)  # m^3 s^-2
 

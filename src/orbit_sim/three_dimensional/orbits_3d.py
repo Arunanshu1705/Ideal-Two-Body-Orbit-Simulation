@@ -20,7 +20,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from physics import MU
+from orbit_sim.core.physics import MU
 
 
 @dataclass(frozen=True)

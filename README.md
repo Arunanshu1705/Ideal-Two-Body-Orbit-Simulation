@@ -140,50 +140,66 @@ Python 3.10+ required.
 
 ```bash
 pip install -r requirements.txt
+pip install -e .            # optional: installs the orbit_sim package
 ```
 
-Dependencies: `numpy`, `matplotlib`, `pytest`, `scipy` â€” nothing else.
+Dependencies: `numpy`, `matplotlib`, `scipy`, `nrlmsise00==0.1.2`, `pytest`.
+
+The package lives under `src/orbit_sim/` (src layout). A root `conftest.py`
+puts `src/` on `sys.path` for tests, and the root `main.py` is a thin
+launcher, so no manual path setup is needed.
 
 ## 11. Execution
 
 ```bash
-python main.py                    # simulation + analysis + plots
+python main.py                    # 2D simulation + analysis + plots
 python main.py --convergence      # additionally run the convergence study
 python main.py --comparison       # additionally run the integrator benchmark
-pytest tests/                     # run the test suite (95 tests)
+python main.py --j2               # 3D J2 perturbation experiments
+python main.py --drag             # exponential-atmosphere drag experiments
+python main.py --drag --atmosphere nrlmsise00   # NRLMSISE-00 atmosphere
+python -m orbit_sim.main ...      # equivalent package entry point
+pytest tests/                     # run the test suite (163 tests)
 ```
 
-`main.py` validates the initial conditions, runs both integrators over two
-periods, exports trajectories, computes conservation diagnostics, renders
+`python main.py` validates the initial conditions, runs both integrators over
+two periods, exports trajectories, computes conservation diagnostics, renders
 all figures, and exits non-zero if any validation check fails.
 
 ## 12. Repository structure
 
 ```
 Ideal-Two-Body-Orbit-Simulation/
-|-- main.py               Simulation driver: ICs, runs, CSV export, validation
-|-- config.py             Physical constants and simulation parameters (SI)
-|-- physics.py            mu, distance, acceleration, v_c, period
-|-- integrators.py        euler_step, rk4_step, derivatives
-|-- analysis.py           Energy/angular-momentum analysis + CSV outputs
-|-- visualization.py      Matplotlib figures (300 DPI PNG)
-|-- convergence.py        dt-sweep, error metrics, convergence orders,
-|                         accuracy figures
-|-- integrator_comparison.py  Research benchmark: Euler vs RK4 vs adaptive
-|                         Dormand-Prince RK45 (SciPy solve_ivp)
-|-- INTEGRATOR_COMPARISON_REPORT.md  Full research report
-|-- requirements.txt      numpy, matplotlib, pytest, scipy
+|-- main.py               Root CLI launcher (forwards to orbit_sim.main)
+|-- conftest.py           Puts src/ on sys.path for pytest
+|-- pyproject.toml        Package metadata (src layout, pytest config)
+|-- requirements.txt      numpy, matplotlib, scipy, nrlmsise00, pytest
 |-- README.md             This file
-|-- tests/                95 automated tests across 7 modules
-`-- results/              Generated outputs
-    |-- euler_traj.csv, rk4_traj.csv          trajectories (time,x,y,vx,vy)
-    |-- energy_analysis.csv                  epsilon and E vs time
-    |-- angular_momentum_analysis.csv        h and L vs time
-    |-- conservation_summary.csv             per-integrator error metrics
-    |-- plots/                               5 publication figures
-    |-- convergence/                         sweep CSVs + 6 study figures
-    `-- integrator_comparison/               benchmark CSVs, 11 figures,
-                                             environment/config JSON
+|-- src/orbit_sim/        Installable package
+|   |-- __init__.py
+|   |-- main.py           Simulation driver: ICs, runs, CSV export, validation, CLI
+|   |-- core/             config, physics, integrators, analysis, orbits (2D)
+|   |-- three_dimensional/  physics_3d, integrators_3d, orbits_3d, earth_frame
+|   |-- perturbations/    j2_analysis, drag_physics, drag_analysis
+|   |-- atmospheres/      atmosphere (exponential + NRLMSISE-00 providers)
+|   |-- integrators/      integrators_drag, integrator_comparison (RK45)
+|   |-- experiments/      convergence, symplectic_stability, j2_experiments,
+|   |                     drag_experiments, nrlmsise_experiments
+|   `-- visualization/    visualization, j2/drag/nrlmsise/symplectic plots
+|-- tests/                163 automated tests (unit + integration)
+|-- docs/reports/         Stage research reports (*.md)
+|-- data/  scripts/       Reserved / auxiliary directories
+`-- results/              Generated outputs (preserved, stage subdirs)
+    |-- euler_traj.csv, rk4_traj.csv          trajectories
+    |-- energy_analysis.csv, angular_momentum_analysis.csv
+    |-- conservation_summary.csv
+    |-- plots/                               Stage 1-2 figures
+    |-- convergence/                         sweep CSVs + figures
+    |-- integrator_comparison/               benchmark CSVs, figures, JSON
+    |-- symplectic_stability/                symplectic study outputs
+    |-- j2/                                  J2 experiment outputs
+    |-- atmospheric_drag/                    drag experiment outputs
+    `-- nrlmsise00/                           NRLMSISE-00 outputs
 ```
 
 ## 13. Generated plots and their interpretation
@@ -328,3 +344,21 @@ Future improvements:
 
 Built as a teaching-grade scientific-computing project. All equations,
 constants, and validation tolerances are documented inline in the source.
+
+---
+
+## Stage 6: NRLMSISE-00 Empirical Atmosphere
+
+- `earth_frame.py`: GMST, ECI->ECEF, ECEF->WGS84 geodetic conversion.
+- `atmosphere.py`: `NRLMSISE00Config` (explicit epoch, F10.7, F10.7a, Ap —
+  no silent defaults), `nrlmsise00_state`, `nrlmsise00_density`,
+  `NRLMSISE00AtmosphereProvider` (global time-varying or fixed-location
+  mode), `ExponentialAtmosphereProvider`, `get_atmosphere_provider`.
+- Drag/integrator/analysis plumbing accepts `atmosphere_fn(t, r_eci)`;
+  exponential remains the default.
+- `nrlmsise_experiments.py` + `nrlmsise_visualization.py`: density
+  comparison (12 altitudes), orbital-decay matrix (e=0/0.1, RK4/RK45,
+  10/50 periods), 14 figures -> `results/nrlmsise00/`.
+- `python main.py --drag --atmosphere nrlmsise00` selects the empirical
+  model; `--drag` alone keeps the exponential atmosphere.
+- Report: `NRLMSISE00_ATMOSPHERIC_MODEL_REPORT.md`.

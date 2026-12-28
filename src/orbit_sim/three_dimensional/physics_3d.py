@@ -13,8 +13,8 @@ Conventions:
 
 import numpy as np
 
-from config import EARTH_RADIUS
-from physics import MU
+from orbit_sim.core.config import EARTH_RADIUS
+from orbit_sim.core.physics import MU
 
 J2_EARTH = 1.08263e-3  # dimensionless
 

@@ -9,11 +9,11 @@ Note:
 import math
 
 import numpy as np
-
-import drag_physics as dp
-import orbits_3d as o3d
-import physics_3d as p3d
-from config import EARTH_RADIUS
+from orbit_sim.atmospheres import atmosphere as atm_mod
+from orbit_sim.perturbations import drag_physics as dp
+from orbit_sim.three_dimensional import orbits_3d as o3d
+from orbit_sim.three_dimensional import physics_3d as p3d
+from orbit_sim.core.config import EARTH_RADIUS
 
 
 def analyze_drag_trajectory(
@@ -25,6 +25,7 @@ def analyze_drag_trajectory(
     r_e=EARTH_RADIUS,
     j2=p3d.J2_EARTH,
     omega_e=dp.OMEGA_EARTH,
+    atmosphere_fn=None,
     max_samples=1501,
 ):
     """Compute energy, power-work balance, angular momentum, and osculating elements."""
@@ -55,12 +56,19 @@ def analyze_drag_trajectory(
     alt_m = np.linalg.norm(pos, axis=1) - r_e
     a_drag_arr = np.zeros((m, 3), dtype=float)
     drag_power = np.zeros(m, dtype=float)
+    rho_series = np.full(m, np.nan)
     if result.include_drag:
         for k in range(m):
+            if atmosphere_fn is not None:
+                rho_series[k] = float(atmosphere_fn(float(t[k]), pos[k]))
+            elif atm_config is not None:
+                rho_series[k] = atm_mod.atmospheric_density(
+                    float(alt_m[k]), config=atm_config)
             ad = dp.drag_acceleration_3d(
                 pos[k], vel[k],
                 atm_config=atm_config, sat_config=sat_config,
                 r_e=r_e, omega_e=omega_e,
+                atmosphere_fn=atmosphere_fn, t=float(t[k]),
             )
             a_drag_arr[k] = ad
             drag_power[k] = float(np.dot(vel[k], ad))
@@ -102,6 +110,7 @@ def analyze_drag_trajectory(
         "final_energy_change_J_per_kg": float(delta_eps[-1]),
         "drag_accel_mps2": a_drag_arr,
         "drag_accel_mag_mps2": drag_mag,
+        "rho_kg_m3": rho_series,
         "h_vec": h_vec,
         "h_z": h_z,
         "h_mag": h_mag,

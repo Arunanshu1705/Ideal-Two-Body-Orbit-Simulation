@@ -13,18 +13,16 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-
-import physics
-from config import (
+from orbit_sim.core import physics
+from orbit_sim.core.config import (
     EARTH_RADIUS,
     INITIAL_ALTITUDE,
     INITIAL_RADIUS,
 )
-import analysis
-import integrators
-import visualization
-
-RESULTS_DIR = Path(__file__).resolve().parent / "results"
+from orbit_sim.core import analysis
+from orbit_sim.core import integrators
+from orbit_sim.visualization import visualization
+RESULTS_DIR = Path(__file__).resolve().parents[2] / "results"
 TIME_STEP = 10.0  # s
 ORBITS = 2.0
 
@@ -240,20 +238,27 @@ def main():
 
 if __name__ == "__main__":
     if "--j2" in sys.argv:
-        import j2_experiments
-        import j2_visualization
+        from orbit_sim.experiments import j2_experiments
+        from orbit_sim.visualization import j2_visualization
         rows, outputs = j2_experiments.run_all_j2_experiments(verbose=True)
         j2_visualization.generate_all_j2_plots(rows, outputs)
     elif "--drag" in sys.argv:
-        import drag_experiments
-        import drag_visualization
-        m_rows, s_rows, outs = drag_experiments.run_all_drag_experiments(verbose=True)
+        from orbit_sim.experiments import drag_experiments
+        from orbit_sim.visualization import drag_visualization
+        atmosphere = "exponential"
+        if "--atmosphere" in sys.argv:
+            idx = sys.argv.index("--atmosphere")
+            if idx + 1 < len(sys.argv):
+                atmosphere = sys.argv[idx + 1]
+        m_rows, s_rows, outs = drag_experiments.run_all_drag_experiments(
+            verbose=True, atmosphere=atmosphere
+        )
         drag_visualization.generate_all_drag_plots(m_rows, s_rows, outs)
     else:
         main()
         if "--convergence" in sys.argv:
-            import convergence
+            from orbit_sim.experiments import convergence
             convergence.run_all()
         if "--comparison" in sys.argv:
-            import integrator_comparison
+            from orbit_sim.integrators import integrator_comparison
             integrator_comparison.run_experiment()

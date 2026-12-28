@@ -4,10 +4,9 @@ import math
 
 import numpy as np
 import pytest
-
-import integrators
-import physics
-from config import INITIAL_RADIUS
+from orbit_sim.core import integrators
+from orbit_sim.core import physics
+from orbit_sim.core.config import INITIAL_RADIUS
 
 R0 = INITIAL_RADIUS
 V0 = physics.circular_orbital_velocity(R0)

@@ -1,0 +1,46 @@
+{
+  "experiment_env": {
+    "epoch": "2024-03-20T12:00:00+00:00",
+    "f107": 140.0,
+    "f107a": 135.0,
+    "ap": 10.0,
+    "method": "gtd7d",
+    "fixed_lat_deg": 45.0,
+    "fixed_lon_deg": 0.0
+  },
+  "msis_config_global": {
+    "epoch": "2024-03-20T12:00:00+00:00",
+    "f107": 140.0,
+    "f107a": 135.0,
+    "ap": 10.0,
+    "name": "nrlmsise00",
+    "ap_a": [],
+    "method": "gtd7d",
+    "fixed_lat_deg": null,
+    "fixed_lon_deg": null,
+    "h_min_m": 0.0,
+    "h_max_m": 1000000.0
+  },
+  "msis_config_fixed": {
+    "epoch": "2024-03-20T12:00:00+00:00",
+    "f107": 140.0,
+    "f107a": 135.0,
+    "ap": 10.0,
+    "name": "nrlmsise00",
+    "ap_a": [],
+    "method": "gtd7d",
+    "fixed_lat_deg": 45.0,
+    "fixed_lon_deg": 0.0,
+    "h_min_m": 0.0,
+    "h_max_m": 1000000.0
+  },
+  "satellite": {
+    "mass_kg": 500.0,
+    "cd": 2.2,
+    "area_m2": 2.0,
+    "note": "illustrative assumptions"
+  },
+  "scenarios": "e in {0.0, 0.1}, i=45 deg, perigee 400 km",
+  "runs_ok": 17,
+  "runs_failed": 4
+}
