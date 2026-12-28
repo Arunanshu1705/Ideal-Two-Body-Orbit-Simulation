@@ -1,0 +1,44 @@
+{
+  "atmospheres": {
+    "low": {
+      "name": "low",
+      "h_ref_m": 400000.0,
+      "rho_ref_kg_m3": 7e-13,
+      "scale_height_m": 48000.0,
+      "h_min_m": 100000.0,
+      "h_max_m": 2500000.0,
+      "model_type": "exponential",
+      "description": "Illustrative low-density (solar minimum) exponential atmosphere at 400 km."
+    },
+    "nominal": {
+      "name": "nominal",
+      "h_ref_m": 400000.0,
+      "rho_ref_kg_m3": 3.725e-12,
+      "scale_height_m": 58200.0,
+      "h_min_m": 100000.0,
+      "h_max_m": 2500000.0,
+      "model_type": "exponential",
+      "description": "Nominal exponential atmosphere anchored at Vallado (2013) 400 km reference."
+    },
+    "high": {
+      "name": "high",
+      "h_ref_m": 400000.0,
+      "rho_ref_kg_m3": 1.5e-11,
+      "scale_height_m": 68000.0,
+      "h_min_m": 100000.0,
+      "h_max_m": 2500000.0,
+      "model_type": "exponential",
+      "description": "Illustrative high-density (solar maximum) exponential atmosphere at 400 km."
+    }
+  },
+  "baseline_satellite": {
+    "mass_kg": 500.0,
+    "cd": 2.2,
+    "area_m2": 2.0,
+    "description": "Illustrative 500 kg LEO satellite (Cd=2.2, A=2.0 m^2).",
+    "area_to_mass_m2_kg": 0.004
+  },
+  "omega_earth_rad_s": 7.2921159e-05,
+  "main_runs": 77,
+  "sensitivity_runs": 23
+}

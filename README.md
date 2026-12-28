@@ -275,7 +275,35 @@ Newtonian gravity plus Earth's second zonal harmonic oblateness term
 - **Generated outputs:** Saved under `results/j2_experiments/{csv,plots,reports}/`
   and documented in `J2_PERTURBATION_REPORT.md` without modifying existing 2-D results.
 
-## 17. Limitations and future improvements
+## 17. Atmospheric drag and coupled orbital decay (Stage 5)
+
+The Stage-5 atmospheric-drag extension (`atmosphere.py`, `drag_physics.py`,
+`integrators_drag.py`, `drag_analysis.py`, `drag_experiments.py`,
+`drag_visualization.py`) couples Newtonian gravity and Earth's $J_2$
+perturbation with altitude-dependent aerodynamic drag relative to a rigidly
+co-rotating atmosphere ($\omega_E = 7.2921159 \times 10^{-5}\text{ rad/s}$):
+
+$$\mathbf{a}_{\mathrm{drag}} = -\frac{1}{2}\,\rho(h)\,C_d\,\frac{A}{m}\,|\mathbf{v}_{\mathrm{rel}}|\,\mathbf{v}_{\mathrm{rel}}, \qquad \mathbf{v}_{\mathrm{rel}} = \mathbf{v}_{\mathrm{sat}} - \boldsymbol{\omega}_E \times \mathbf{r}$$
+
+- **Supported atmosphere models:** Configurable single-scale-height exponential
+  models (`low`, `nominal`, `high` anchored at $400\text{ km}$) via
+  `AtmosphereConfig`, plus an optional `nrlmsise00` empirical interface
+  (requires external `nrlmsise00` package and explicit solar/geomagnetic inputs).
+- **Satellite parameters:** Configurable via `SatelliteDragConfig` (baseline
+  $m = 500\text{ kg}$, illustrative $C_d = 2.2$, $A = 2.0\text{ m}^2$).
+- **CLI usage:**
+  - `python main.py` — original 2-D simulation
+  - `python main.py --j2` — 3-D $J_2$-only simulation
+  - `python main.py --drag` — 3-D $J_2$ + atmospheric drag simulation
+- **Outputs:** Saved under `results/atmospheric_drag/{csv,trajectories,plots,metadata}/`
+  and documented in `ATMOSPHERIC_DRAG_REPORT.md` without overwriting 2-D or
+  $J_2$-only results.
+- **Limitations:** The baseline exponential atmosphere uses a single constant
+  scale height without diurnal/latitudinal bulges, solar-cycle dynamics, or
+  neutral winds; ordinary Velocity Verlet is excluded from drag runs because
+  drag is velocity-dependent and dissipative.
+
+## 18. Limitations and future improvements
 
 Limitations:
 

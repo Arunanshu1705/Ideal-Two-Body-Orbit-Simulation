@@ -244,6 +244,11 @@ if __name__ == "__main__":
         import j2_visualization
         rows, outputs = j2_experiments.run_all_j2_experiments(verbose=True)
         j2_visualization.generate_all_j2_plots(rows, outputs)
+    elif "--drag" in sys.argv:
+        import drag_experiments
+        import drag_visualization
+        m_rows, s_rows, outs = drag_experiments.run_all_drag_experiments(verbose=True)
+        drag_visualization.generate_all_drag_plots(m_rows, s_rows, outs)
     else:
         main()
         if "--convergence" in sys.argv:
