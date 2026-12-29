@@ -243,10 +243,19 @@ if __name__ == "__main__":
         rows, outputs = j2_experiments.run_all_j2_experiments(verbose=True)
         j2_visualization.generate_all_j2_plots(rows, outputs)
     elif "--reentry" in sys.argv:
-        from orbit_sim.experiments import reentry_experiments
-        from orbit_sim.visualization import reentry_visualization
-        rows = reentry_experiments.run_all(verbose=True)
-        reentry_visualization.generate_all_plots()
+        if "--space-weather-csv" in sys.argv:
+            from orbit_sim.experiments import space_weather_experiments
+            idx = sys.argv.index("--space-weather-csv")
+            csv_path = (sys.argv[idx + 1] if idx + 1 < len(sys.argv)
+                        else "results/space_weather/data/space_weather_daily.csv")
+            row = space_weather_experiments.run_cli(csv_path)
+            print(f"space-weather run: {row['status']} "
+                  f"t_event={row['t_event_days']:.2f} d")
+        else:
+            from orbit_sim.experiments import reentry_experiments
+            from orbit_sim.visualization import reentry_visualization
+            rows = reentry_experiments.run_all(verbose=True)
+            reentry_visualization.generate_all_plots()
     elif "--drag" in sys.argv:
         from orbit_sim.experiments import drag_experiments
         from orbit_sim.visualization import drag_visualization

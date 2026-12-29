@@ -1,0 +1,40 @@
+{
+  "dataset": "NOAA/NCEI KP_AP (GFZ Kp/Ap indices + Ottawa 10.7-cm flux)",
+  "source_base": "https://www.ngdc.noaa.gov/stp/space-weather/geomagnetic-data/INDICES/KP_AP/",
+  "raw_files": [
+    "kp_ap_2015.txt",
+    "kp_ap_2016.txt",
+    "kp_ap_2017.txt",
+    "kp_ap_2018.txt"
+  ],
+  "processed_csv": "results\\space_weather\\data\\space_weather_daily.csv",
+  "prepared_utc": "2026-12-29T08:41:10.078894+00:00",
+  "coverage_start": "2015-01-01T00:00:00+00:00",
+  "coverage_end_exclusive": "2018-05-01T00:00:00+00:00",
+  "n_days": 1216,
+  "units": {
+    "f107": "10^-22 W m^-2 Hz^-1 (daily, measured ~1700 UT)",
+    "f107a": "81-day centred mean of f107",
+    "ap": "dimensionless daily Ap index",
+    "ap3h": "dimensionless 3-hourly ap values"
+  },
+  "notes": [
+    "F10.7 flux qualifier '3' (no observation) stored as NaN.",
+    "F10.7a recomputed as centred 81-day mean; NaN at edges.",
+    "MSIS uses previous-day F10.7 and the 7-element Ap history (switch 9 = -1)."
+  ],
+  "summary": {
+    "source": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\space_weather\\data\\raw\\kp_ap_2015.txt+D:\\Ideal-Two-Body-Orbit-Simulation\\results\\space_weather\\data\\raw\\kp_ap_2016.txt+D:\\Ideal-Two-Body-Orbit-Simulation\\results\\space_weather\\data\\raw\\kp_ap_2017.txt+D:\\Ideal-Two-Body-Orbit-Simulation\\results\\space_weather\\data\\raw\\kp_ap_2018.txt",
+    "coverage_start": "2015-01-01T00:00:00+00:00",
+    "coverage_end": "2018-05-01T00:00:00+00:00",
+    "n_days": 1216,
+    "f107_mean": 92.02288065843621,
+    "f107_min": 64.6,
+    "f107_max": 255.0,
+    "f107a_mean": 90.98464430592662,
+    "ap_mean": 10.59375,
+    "ap_max": 108.0,
+    "interp": "step",
+    "boundary": "raise"
+  }
+}

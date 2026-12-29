@@ -1,0 +1,80 @@
+{
+  "epoch_utc": "2016-09-01T00:00:00+00:00",
+  "rtol": 1e-08,
+  "h_reentry_m": 100000.0,
+  "t_max_days": 1095.75,
+  "base_satellite": {
+    "mass_kg": 500.0,
+    "cd": 2.2,
+    "area_m2": 2.0,
+    "description": "Illustrative 500 kg LEO satellite (Cd=2.2, A=2.0 m^2).",
+    "area_to_mass_m2_kg": 0.004
+  },
+  "satellite_note": "illustrative parameters, not a real spacecraft",
+  "dataset": {
+    "source": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\space_weather\\data\\space_weather_daily.csv",
+    "coverage_start": "2015-01-01T00:00:00+00:00",
+    "coverage_end": "2018-05-01T00:00:00+00:00",
+    "n_days": 1216,
+    "f107_mean": 92.02288065843621,
+    "f107_min": 64.6,
+    "f107_max": 255.0,
+    "f107a_mean": 90.98463045414069,
+    "ap_mean": 10.59375,
+    "ap_max": 108.0,
+    "interp": "step",
+    "boundary": "raise"
+  },
+  "dataset_csv": "results\\space_weather\\data\\space_weather_daily.csv",
+  "constant_envs": {
+    "low": {
+      "f107": 90.0,
+      "f107a": 95.0,
+      "ap": 5.0
+    },
+    "nominal": {
+      "f107": 140.0,
+      "f107a": 135.0,
+      "ap": 10.0
+    },
+    "high": {
+      "f107": 200.0,
+      "f107a": 190.0,
+      "ap": 30.0
+    },
+    "quiet_ap": {
+      "f107": 140.0,
+      "f107a": 135.0,
+      "ap": 3.0
+    },
+    "storm_ap": {
+      "f107": 140.0,
+      "f107a": 135.0,
+      "ap": 50.0
+    },
+    "low_sol_high_ap": {
+      "f107": 90.0,
+      "f107a": 95.0,
+      "ap": 50.0
+    },
+    "high_sol_low_ap": {
+      "f107": 200.0,
+      "f107a": 190.0,
+      "ap": 5.0
+    }
+  },
+  "statuses": [
+    "reentry",
+    "no_event",
+    "domain_failure",
+    "failed",
+    "environment_data_exhausted"
+  ],
+  "runs": 11,
+  "reentry": 10,
+  "no_event": 0,
+  "domain_failure": 0,
+  "environment_data_exhausted": 1,
+  "tv_epoch_utc": "2015-03-01T00:00:00+00:00",
+  "note_D": "experiment D uses epoch 2015-03-01 for ~1117 d environmental coverage; A/B/C/E use 2016-09-01"
+}

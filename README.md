@@ -378,3 +378,45 @@ constants, and validation tolerances are documented inline in the source.
 - \python main.py --reentry\ runs the suite; report in
   \docs/reports/REENTRY_AND_ORBITAL_LIFETIME_REPORT.md\.
 - 100 km is a re-entry *interface*, not impact/survival prediction.
+
+## Stage 8: Time-Varying Space Weather and Dynamic Atmospheric Modelling
+
+Stage 8 replaces the constant F10.7/F10.7a/Ap inputs of NRLMSISE-00 with
+time-indexed environmental series and quantifies the effect on drag and
+time to the 100 km re-entry interface.
+
+### Data
+
+- Source: NOAA/NCEI KP_AP yearly files (GFZ Kp/Ap indices + Ottawa
+  10.7-cm solar flux), 2015-2018, downloaded to
+  `results/space_weather/data/raw/` (originals preserved).
+- Processed daily CSV: `results/space_weather/data/space_weather_daily.csv`
+  (columns: date_utc, f107, f107a, ap, ap_00_03 ... ap_21_24).
+- Regenerate with `python scripts/prepare_space_weather.py`
+  (re-download raw files from the NOAA/NCEI KP_AP index if needed).
+
+### Model conventions (documented, not hidden)
+
+- F10.7: previous-day flux per NRLMSISE-00 convention; step (daily) or
+  optional linear interpolation.
+- F10.7a: centred 81-day running mean; NaN at series edges.
+- Ap: daily mean + full 7-element 3-hourly Ap history via MSIS switch
+  9 = -1 (`ap_a`); daily-Ap-only mode available via `use_ap_history=False`.
+- Out-of-range lookups raise `environment_data_exhausted` - no silent
+  extrapolation and no fabricated lifetimes.
+
+### Run
+
+```
+python main.py --reentry --space-weather-csv results/space_weather/data/space_weather_daily.csv
+```
+
+Full experiment suite (A: solar, B: geomagnetic, C: combined,
+D: time-varying vs constant, E: data exhaustion):
+
+```
+python -m orbit_sim.experiments.space_weather_experiments
+python -m orbit_sim.visualization.space_weather_visualization
+```
+
+Report: `docs/reports/TIME_VARYING_SPACE_WEATHER_REPORT.md`.

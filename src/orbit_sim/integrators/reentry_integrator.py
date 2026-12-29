@@ -39,6 +39,7 @@ class ReentryResult:
     """Outcome of one event-based propagation."""
 
     status: str            # 'reentry' | 'no_event' | 'domain_failure' | 'failed'
+                           # | 'environment_data_exhausted'
     t_event: float = float("nan")
     y_event: np.ndarray = field(default_factory=lambda: np.full(6, np.nan))
     message: str = ""
@@ -165,8 +166,12 @@ def propagate_rk45_reentry(
                         dense_output=True, events=event,
                         rtol=rtol, atol=atol, **ivp_kw)
     except Exception as exc:
-        return ReentryResult(status="domain_failure" if "domain" in str(exc).lower()
-                             or "NRLMSISE" in str(exc) else "failed",
+        status = getattr(exc, "orbit_sim_status", None)
+        if status is None:
+            status = ("domain_failure"
+                      if "domain" in str(exc).lower()
+                      or "NRLMSISE" in str(exc) else "failed")
+        return ReentryResult(status=status,
                              message=str(exc), method=method_name,
                              h_reentry_m=float(h_reentry_m),
                              runtime_s=_time.perf_counter() - t0)
@@ -281,9 +286,13 @@ def propagate_rk4_reentry(
             if t_new >= t_max:
                 break
     except Exception as exc:
+        status = getattr(exc, "orbit_sim_status", None)
+        if status is None:
+            status = ("domain_failure"
+                      if "domain" in str(exc).lower()
+                      or "NRLMSISE" in str(exc) else "failed")
         return ReentryResult(
-            status="domain_failure" if "domain" in str(exc).lower()
-            or "NRLMSISE" in str(exc) else "failed",
+            status=status,
             message=str(exc), method=method_name,
             h_reentry_m=float(h_reentry_m),
             runtime_s=_time.perf_counter() - t0)

@@ -221,6 +221,7 @@ def nrlmsise00_state(
     ap,
     ap_a=None,
     method="gtd7d",
+    flags=None,
 ):
     """Evaluate NRLMSISE-00 at one point; return densities and temperatures.
 
@@ -237,6 +238,9 @@ def nrlmsise00_state(
         REQUIRED solar/geomagnetic indices. No defaults are substituted.
     ap_a : sequence of 7 floats, optional
         Extended ap history for flags[9] use; passed through unchanged.
+    flags : sequence of 24 ints, optional
+        NRLMSISE-00 switch array; passed through unchanged. Switch 9 = -1
+        selects the ``ap_a`` history array (Stage 8 time-varying Ap).
     method : {"gtd7", "gtd7d"}
         'gtd7d' (default) includes anomalous oxygen in total mass density.
 
@@ -289,6 +293,8 @@ def nrlmsise00_state(
     kwargs = {}
     if ap_a is not None:
         kwargs["ap_a"] = list(ap_a)
+    if flags is not None:
+        kwargs["flags"] = list(flags)
     densities, temperatures = msise_model(
         dt, h_km, lat, lon, f107a_v, f107_v, ap_v,
         method=method, **kwargs,

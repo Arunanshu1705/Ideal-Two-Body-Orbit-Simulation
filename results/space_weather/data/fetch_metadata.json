@@ -1,0 +1,22 @@
+{
+  "source": "https://www.ngdc.noaa.gov/stp/space-weather/geomagnetic-data/INDICES/KP_AP/",
+  "retrieved_utc": "2026-12-29T08:37:02.764682+00:00",
+  "files": {
+    "2015": {
+      "bytes": 26280,
+      "lines": 365
+    },
+    "2016": {
+      "bytes": 26352,
+      "lines": 366
+    },
+    "2017": {
+      "bytes": 26280,
+      "lines": 365
+    },
+    "2018": {
+      "bytes": 8640,
+      "lines": 120
+    }
+  }
+}
