@@ -242,6 +242,11 @@ if __name__ == "__main__":
         from orbit_sim.visualization import j2_visualization
         rows, outputs = j2_experiments.run_all_j2_experiments(verbose=True)
         j2_visualization.generate_all_j2_plots(rows, outputs)
+    elif "--reentry" in sys.argv:
+        from orbit_sim.experiments import reentry_experiments
+        from orbit_sim.visualization import reentry_visualization
+        rows = reentry_experiments.run_all(verbose=True)
+        reentry_visualization.generate_all_plots()
     elif "--drag" in sys.argv:
         from orbit_sim.experiments import drag_experiments
         from orbit_sim.visualization import drag_visualization

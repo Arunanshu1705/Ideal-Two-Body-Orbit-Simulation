@@ -362,3 +362,19 @@ constants, and validation tolerances are documented inline in the source.
 - `python main.py --drag --atmosphere nrlmsise00` selects the empirical
   model; `--drag` alone keeps the exponential atmosphere.
 - Report: `NRLMSISE00_ATMOSPHERIC_MODEL_REPORT.md`.
+
+## Stage 7: Re-entry and Orbital Lifetime Prediction
+
+- \integrators/reentry_integrator.py\: event-based propagation —
+  solve_ivp terminal events (RK45) and Hermite-interpolant brentq event
+  location (RK4); documented exponential-domain boundary guard; honest
+  domain_failure status (no silent extrapolation).
+- \perturbations/reentry_analysis.py\: osculating elements, energy,
+  drag work, angular momentum, revolution count, lifetime summary.
+- \experiments/reentry_experiments.py\: experiments A-F (altitude,
+  ballistic coefficient, atmosphere, eccentricity, inclination,
+  convergence) -> esults/reentry/\.
+- \isualization/reentry_visualization.py\: 15 figures.
+- \python main.py --reentry\ runs the suite; report in
+  \docs/reports/REENTRY_AND_ORBITAL_LIFETIME_REPORT.md\.
+- 100 km is a re-entry *interface*, not impact/survival prediction.

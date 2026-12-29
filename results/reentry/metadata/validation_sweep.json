@@ -1,0 +1,92 @@
+[
+  {
+    "method": "rk45",
+    "config": "rtol=1e-05",
+    "status": "reentry",
+    "t_event_s": 388574.69523339946,
+    "t_event_days": 4.497392305942124,
+    "event_alt_m": 99999.99999999907,
+    "nfev": 5642,
+    "runtime_s": 0.4174899999925401
+  },
+  {
+    "method": "rk45",
+    "config": "rtol=1e-06",
+    "status": "reentry",
+    "t_event_s": 7057037.495835574,
+    "t_event_days": 81.67867472031915,
+    "event_alt_m": 100000.00000000093,
+    "nfev": 162572,
+    "runtime_s": 12.109178599988809
+  },
+  {
+    "method": "rk45",
+    "config": "rtol=1e-07",
+    "status": "reentry",
+    "t_event_s": 31597354.811265156,
+    "t_event_days": 365.71012513038374,
+    "event_alt_m": 99999.99999999814,
+    "nfev": 1158848,
+    "runtime_s": 101.20890899997903
+  },
+  {
+    "method": "rk45",
+    "config": "rtol=1e-08",
+    "status": "reentry",
+    "t_event_s": 33371958.12548891,
+    "t_event_days": 386.24951534130685,
+    "event_alt_m": 100000.00000000559,
+    "nfev": 1953104,
+    "runtime_s": 140.14378539999598
+  },
+  {
+    "method": "rk45",
+    "config": "rtol=1e-09",
+    "status": "reentry",
+    "t_event_s": 32932409.580628786,
+    "t_event_days": 381.1621479239443,
+    "event_alt_m": 99999.99999999441,
+    "nfev": 3066632,
+    "runtime_s": 219.5443126000173
+  },
+  {
+    "method": "rk4",
+    "config": "dt=60s",
+    "status": "reentry",
+    "t_event_s": 30095527.755884632,
+    "t_event_days": 348.327867544961,
+    "event_alt_m": 99999.99913823139,
+    "nfev": 0,
+    "runtime_s": 149.03000120000797
+  },
+  {
+    "method": "rk4",
+    "config": "dt=30s",
+    "status": "reentry",
+    "t_event_s": 32761863.40003732,
+    "t_event_days": 379.18823379672824,
+    "event_alt_m": 100000.00084737223,
+    "nfev": 0,
+    "runtime_s": 325.13742260000436
+  },
+  {
+    "method": "rk4",
+    "config": "dt=15s",
+    "status": "reentry",
+    "t_event_s": 32855416.152823582,
+    "t_event_days": 380.27102028730997,
+    "event_alt_m": 100000.00005829893,
+    "nfev": 0,
+    "runtime_s": 658.0100595999975
+  },
+  {
+    "method": "rk4",
+    "config": "dt=10s",
+    "status": "reentry",
+    "t_event_s": 32860619.848280217,
+    "t_event_days": 380.331248243984,
+    "event_alt_m": 99999.99971834943,
+    "nfev": 0,
+    "runtime_s": 1813.6504781999975
+  }
+]

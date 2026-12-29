@@ -1,0 +1,17 @@
+{
+  "max_step_None": {
+    "status": "failed",
+    "t_d": null,
+    "nfev": 0
+  },
+  "max_step_2000.0": {
+    "status": "reentry",
+    "t_d": 386.24951534130685,
+    "nfev": 1953104
+  },
+  "max_step_500.0": {
+    "status": "reentry",
+    "t_d": 386.24951534130685,
+    "nfev": 1953104
+  }
+}

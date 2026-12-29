@@ -1,0 +1,42 @@
+{
+  "epoch_utc": "2024-03-20T12:00:00+00:00",
+  "msis_env": {
+    "f107": 140.0,
+    "f107a": 135.0,
+    "ap": 10.0,
+    "method": "gtd7d"
+  },
+  "msis_env_high": {
+    "f107": 200.0,
+    "f107a": 190.0,
+    "ap": 30.0,
+    "method": "gtd7d"
+  },
+  "msis_env_low": {
+    "f107": 90.0,
+    "f107a": 95.0,
+    "ap": 5.0,
+    "method": "gtd7d"
+  },
+  "h_reentry_m": 100000.0,
+  "t_max_days": 1095.75,
+  "base_satellite": {
+    "mass_kg": 500.0,
+    "cd": 2.2,
+    "area_m2": 2.0,
+    "description": "Illustrative 500 kg LEO satellite (Cd=2.2, A=2.0 m^2).",
+    "area_to_mass_m2_kg": 0.004
+  },
+  "note": "constant space-weather scenario; illustrative Cd/A",
+  "statuses": [
+    "reentry",
+    "no_event",
+    "domain_failure",
+    "failed",
+    "invalid_config"
+  ],
+  "runs": 46,
+  "reentry": 39,
+  "no_event": 3,
+  "domain_failure": 4
+}
