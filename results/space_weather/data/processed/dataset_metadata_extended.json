@@ -1,0 +1,78 @@
+{
+  "prepared_utc": "2026-12-30T10:50:26.998252+00:00",
+  "canonical": {
+    "file": "space_weather_canonical.csv",
+    "source": "GFZ Potsdam Kp_ap_Ap_SN_F107_since_1932.txt",
+    "source_url": "https://kp.gfz-potsdam.de/fileadmin/files_for_gfz_cms/Kp_ap_Ap_SN_F107_since_1932.txt",
+    "coverage_start": "2010-01-01",
+    "coverage_end": "2026-12-28",
+    "n_records": 6206,
+    "f107_field": "f107_observed (DRAO/NRC, recommended for atmospheric studies per Tapping 2013)",
+    "status_counts": {
+      "definitive": 6025,
+      "definitive_geomag": 123,
+      "nowcast": 58
+    },
+    "quality_flag_counts": {
+      "f107a_unavailable": 80,
+      "f107a_uses_imputed": 747,
+      "f107_adj_missing": 12,
+      "f107_missing": 12,
+      "f107_obs_imputed": 12
+    }
+  },
+  "sim_imputation": {
+    "file": "space_weather_sim.csv",
+    "policy": "explicit opt-in; linear interpolation across isolated missing F10.7 runs only",
+    "max_gap_days": 3,
+    "report": {
+      "field": "f107_obs",
+      "method": "linear",
+      "max_gap_days": 3,
+      "n_imputed": 12,
+      "imputed_dates": [
+        "2011-01-01",
+        "2012-01-01",
+        "2015-01-13",
+        "2020-10-23",
+        "2020-12-17",
+        "2020-12-18",
+        "2021-05-09",
+        "2021-06-16",
+        "2024-08-26",
+        "2025-02-12",
+        "2025-02-17",
+        "2026-05-09"
+      ]
+    }
+  },
+  "nowcast": {
+    "file": "swpc_nowcast.csv",
+    "sources": [
+      "NOAA SWPC DSD.txt (F10.7 observed, ~30 d)",
+      "NOAA SWPC planetary-k-index.json (3-hourly Kp/ap, ~8 d)"
+    ],
+    "n_records": 31,
+    "coverage": [
+      "2026-11-29",
+      "2026-12-29"
+    ],
+    "note": "supplementary near-real-time product; NOT merged into canonical (GFZ already covers through yesterday)"
+  },
+  "source_comparison": {
+    "ngdc_vs_gfz": "source_comparison/ngdc_vs_gfz_overlap.json",
+    "gfz_f107_obs_vs_adj": {
+      "n_compared": 6194,
+      "max_abs_diff": 14.200000000000045,
+      "mean_abs_diff": 2.3999838553438813
+    }
+  },
+  "conventions": {
+    "data_status": "geomagnetic provenance from GFZ D flag: 2->definitive, 1->definitive_geomag (Kp/ap/Ap final, SN preliminary), 0->nowcast.  D says NOTHING about F10.7.",
+    "f107_status": "separate solar-flux provenance: 'unknown' for GFZ (flux revision state not flagged), 'nowcast' for SWPC, 'definitive' for the final NGDC archive, 'imputed' for filled gaps.  Observed and adjusted flux are never merged.",
+    "f107_model_input": "previous-day observed F10.7 (NRLMSISE-00 convention, unchanged)",
+    "f107a": "centred 81-day mean of observed F10.7; NaN where the full window is unavailable.  Days flagged 'f107a_unavailable' have NaN; 'f107a_uses_imputed' marks averages that include imputed days.",
+    "ap_history": "eight 3-hourly ap per UTC day -> MSIS 7-element ap_a array (switch 9 = -1)",
+    "missing_data": "NaN preserved in canonical; short F10.7 gaps imputed only in sim CSV and flagged"
+  }
+}

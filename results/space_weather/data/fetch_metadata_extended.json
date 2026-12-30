@@ -1,0 +1,104 @@
+{
+  "swpc_daily_solar_indices.txt": {
+    "url": "https://services.swpc.noaa.gov/text/daily-solar-indices.txt",
+    "retrieved_utc": "2026-12-29T16:45:00.192952+00:00",
+    "sha256": "fae34866c74fcde699e07cad9bf46d173c550804053798a7b7b633b23e82b68c",
+    "bytes": 2919
+  },
+  "swpc_planetary_k_index.json": {
+    "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+    "retrieved_utc": "2026-12-29T16:45:00.809596+00:00",
+    "sha256": "9a8945d42821146e15d6ab822db0b6d56f0b9711f708b28f9d41b6eab129b674",
+    "bytes": 4719
+  },
+  "swpc_f107_cm_flux.json": {
+    "url": "https://services.swpc.noaa.gov/json/f107_cm_flux.json",
+    "retrieved_utc": "2026-12-29T16:45:01.818263+00:00",
+    "sha256": "fd5a2cf747c6bc566eeba3ceb6a81e3c1c34f5ba62fe2c3a11a4f993a2728386",
+    "bytes": 22838
+  },
+  "ngdc_kp_ap_2015.txt": {
+    "url": "https://www.ngdc.noaa.gov/stp/space-weather/geomagnetic-data/INDICES/KP_AP/2015",
+    "retrieved_utc": "2026-12-29T16:45:03.528881+00:00",
+    "sha256": "a4f328c95ecabe56f5b5bd3f67890b57bdea18278f172c46b75cda6a54645aa7",
+    "bytes": 26280
+  },
+  "ngdc_kp_ap_2016.txt": {
+    "url": "https://www.ngdc.noaa.gov/stp/space-weather/geomagnetic-data/INDICES/KP_AP/2016",
+    "retrieved_utc": "2026-12-29T16:45:04.703681+00:00",
+    "sha256": "485abc7ddd798a5e4f13286c95d84aa7a027704fabb1c21ceedccb21524417f6",
+    "bytes": 26352
+  },
+  "ngdc_kp_ap_2017.txt": {
+    "url": "https://www.ngdc.noaa.gov/stp/space-weather/geomagnetic-data/INDICES/KP_AP/2017",
+    "retrieved_utc": "2026-12-29T16:45:06.023164+00:00",
+    "sha256": "dd20801971eaa2a084395ef9d906c4b56b5daba251c83070576f14db1ca92593",
+    "bytes": 26280
+  },
+  "ngdc_kp_ap_2018.txt": {
+    "url": "https://www.ngdc.noaa.gov/stp/space-weather/geomagnetic-data/INDICES/KP_AP/2018",
+    "retrieved_utc": "2026-12-29T16:45:06.906663+00:00",
+    "sha256": "1a08ef73257626ab145b67f04384ec0ec12dec60a11f5996b181d14de752a85b",
+    "bytes": 8640
+  },
+  "Kp_def2020.wdc": {
+    "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_definitive/Kp_def2020.wdc",
+    "retrieved_utc": "2026-12-29T17:09:02.388605+00:00",
+    "sha256": "bb576f8ee629864439370aa1d4dda60103d891d806ed6aec3df99a223d42c5c6",
+    "bytes": 23644
+  },
+  "Kp_now2020.wdc": {
+    "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2020.wdc",
+    "retrieved_utc": "2026-12-29T17:09:03.526598+00:00",
+    "sha256": "33e73d4a17c4b7129a191b8138db52265ea24948e827b820a33ed0a9c7d80887",
+    "bytes": 23644
+  },
+  "Kp_def2021.wdc": {
+    "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_definitive/Kp_def2021.wdc",
+    "retrieved_utc": "2026-12-29T17:09:04.601263+00:00",
+    "sha256": "5132b78b5421d1603fe5799997fcf5ec7831318548430a576dcbc973b917a1ff",
+    "bytes": 23581
+  },
+  "Kp_now2021.wdc": {
+    "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2021.wdc",
+    "retrieved_utc": "2026-12-29T17:09:05.625939+00:00",
+    "sha256": "dedd55044d3c515320b43175e4b93fca77afe48a1aa9cecf3d1dc6dd9d9a3171",
+    "bytes": 23581
+  },
+  "Kp_def2022.wdc": {
+    "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_definitive/Kp_def2022.wdc",
+    "retrieved_utc": "2026-12-29T17:09:06.851788+00:00",
+    "sha256": "c1d9030254e5b1e9581065166ab501b7aad9f2e07756551aefa8b18302c2b829",
+    "bytes": 23581
+  },
+  "Kp_now2022.wdc": {
+    "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2022.wdc",
+    "retrieved_utc": "2026-12-29T17:09:08.493885+00:00",
+    "sha256": "7929d16aa1a14d35dff6759c02367746438b09dd084fdc731a4052af5a7475a4",
+    "bytes": 23581
+  },
+  "Kp_def2023.wdc": {
+    "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_definitive/Kp_def2023.wdc",
+    "retrieved_utc": "2026-12-29T17:09:09.314674+00:00",
+    "sha256": "e9cb7fc5ad39d5187c93e208f36f9a6b2091abf70310079dfae7ff409155cfdc",
+    "bytes": 23581
+  },
+  "Kp_now2023.wdc": {
+    "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2023.wdc",
+    "retrieved_utc": "2026-12-29T17:09:10.134848+00:00",
+    "sha256": "c5db8d0ac6423810dff2005da1a83fe392ab49e0766249f46a8281b3405921d9",
+    "bytes": 23581
+  },
+  "Kp_def2025.wdc": {
+    "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_definitive/Kp_def2025.wdc",
+    "retrieved_utc": "2026-12-29T17:09:11.055654+00:00",
+    "sha256": "9d86415f77c3e0eed228c2fe5f132550a7a7724a99bcc43e6bf5d0fb338cae72",
+    "bytes": 23581
+  },
+  "Kp_now2025.wdc": {
+    "url": "https://datapub.gfz.de/download/10.5880.Kp.0001/Kp_nowcast/Kp_now2025.wdc",
+    "retrieved_utc": "2026-12-29T17:09:11.873506+00:00",
+    "sha256": "9c9d220c10da7e5246b1f4aa71cd71a3a4d8d54a8bff1ee8202c83ad16ec68a9",
+    "bytes": 23581
+  }
+}

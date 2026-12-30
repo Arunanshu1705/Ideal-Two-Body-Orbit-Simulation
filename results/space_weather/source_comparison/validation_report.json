@@ -1,0 +1,102 @@
+{
+  "validated_utc": "2026-12-30T10:54:57.228907+00:00",
+  "n_checks": 19,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "canonical_consecutive_days",
+      "ok": true,
+      "detail": "6206 records 2010-01-01..2026-12-28"
+    },
+    {
+      "check": "canonical_unique_dates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sim_same_coverage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "canonical_missing_f107_nan",
+      "ok": true,
+      "detail": "12 missing days preserved as NaN"
+    },
+    {
+      "check": "sim_no_missing_f107",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "sim_imputation_flagged",
+      "ok": true,
+      "detail": "12 imputed days, all flagged"
+    },
+    {
+      "check": "imputed_values_bounded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "f107_physical_range",
+      "ok": true,
+      "detail": "[64.0, 938.6] sfu"
+    },
+    {
+      "check": "f107_extreme_values_documented",
+      "ok": true,
+      "detail": ">450 sfu days kept as published (GFZ definitive): [('2011-03-07', 938.6)]"
+    },
+    {
+      "check": "ap_range",
+      "ok": true,
+      "detail": "[0, 271]"
+    },
+    {
+      "check": "ap3h_eight_per_day",
+      "ok": true,
+      "detail": "0 bad days"
+    },
+    {
+      "check": "status_known_values",
+      "ok": true,
+      "detail": "{'definitive': 6025, 'definitive_geomag': 123, 'nowcast': 58}"
+    },
+    {
+      "check": "provisional_tail_present",
+      "ok": true,
+      "detail": "{'definitive': 6025, 'definitive_geomag': 123, 'nowcast': 58}"
+    },
+    {
+      "check": "values_at_returns_7elem_ap_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "values_at_status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "midnight_history",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary_raise_exhaustion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "canonical_nan_raises",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "stage8_csv_loads",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

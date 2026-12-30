@@ -1,0 +1,46 @@
+{
+  "label_a": "NOAA_NGDC_KP_AP",
+  "label_b": "GFZ",
+  "n_records_a": 1216,
+  "n_records_b": 1216,
+  "n_overlap": 1216,
+  "a_only": 0,
+  "b_only": 0,
+  "a_range": [
+    "2015-01-01",
+    "2018-04-30"
+  ],
+  "b_range": [
+    "2015-01-01",
+    "2018-04-30"
+  ],
+  "status_a": {
+    "definitive": 1216
+  },
+  "status_b": {
+    "definitive": 1216
+  },
+  "fields": {
+    "f107_obs": {
+      "n_compared": 1215,
+      "n_missing_either": 1,
+      "max_abs_diff": 8.099999999999994,
+      "mean_abs_diff": 1.9966255144032918,
+      "exact_match_frac": 0.009876543209876543
+    },
+    "ap_daily": {
+      "n_compared": 1216,
+      "n_missing_either": 0,
+      "max_abs_diff": 2.0,
+      "mean_abs_diff": 0.005756578947368421,
+      "exact_match_frac": 0.9950657894736842
+    },
+    "ap3h": {
+      "n_compared": 9728,
+      "n_missing_either": 0,
+      "max_abs_diff": 7.0,
+      "mean_abs_diff": 0.006784539473684211,
+      "exact_match_frac": 0.9967105263157895
+    }
+  }
+}

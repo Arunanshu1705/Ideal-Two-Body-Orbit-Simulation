@@ -408,8 +408,18 @@ def run_all(verbose=True, csv_path=SERIES_CSV):
 
 
 def run_cli(csv_path):
-    """CLI path: one time-varying propagation from a user CSV."""
-    series = sw.SpaceWeatherSeries.from_csv(csv_path)
+    """CLI path: one time-varying propagation from a user CSV.
+
+    Accepts both the Stage 8 processed schema (``date_utc, f107, ...``)
+    and the Stage 9 extended schema (``f107_observed, f107_adjusted,
+    data_status, ...``); extended files auto-detected by header.
+    """
+    header = open(csv_path, encoding="utf-8").readline()
+    if "f107_observed" in header:
+        from orbit_sim.atmospheres import space_weather_sources as src
+        series = src.series_from_extended_csv(csv_path)
+    else:
+        series = sw.SpaceWeatherSeries.from_csv(csv_path)
     # Epoch = first day with full F10.7a coverage.
     valid = np.where(np.isfinite(series.f107a))[0]
     epoch = series._day_to_utc(series.dates[valid[0]])

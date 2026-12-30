@@ -350,7 +350,7 @@ constants, and validation tolerances are documented inline in the source.
 ## Stage 6: NRLMSISE-00 Empirical Atmosphere
 
 - `earth_frame.py`: GMST, ECI->ECEF, ECEF->WGS84 geodetic conversion.
-- `atmosphere.py`: `NRLMSISE00Config` (explicit epoch, F10.7, F10.7a, Ap —
+- `atmosphere.py`: `NRLMSISE00Config` (explicit epoch, F10.7, F10.7a, Ap ï¿½
   no silent defaults), `nrlmsise00_state`, `nrlmsise00_density`,
   `NRLMSISE00AtmosphereProvider` (global time-varying or fixed-location
   mode), `ExponentialAtmosphereProvider`, `get_atmosphere_provider`.
@@ -420,3 +420,43 @@ python -m orbit_sim.visualization.space_weather_visualization
 ```
 
 Report: `docs/reports/TIME_VARYING_SPACE_WEATHER_REPORT.md`.
+
+
+## Stage 9: Extended Space-Weather Data (2010 -> present)
+
+Extends the Stage 8 dataset beyond 2018-04-30 using GFZ Potsdam (the
+authoritative origin of the Kp/ap/Ap indices and distributor of the
+DRAO/NRC F10.7 observed/adjusted product), NOAA SWPC near-real-time
+nowcasts, and the GFZ WDC definitive/nowcast archives for
+provenance-aware validation.
+
+### Data
+
+- Canonical: GFZ hybrid file ->
+  `results/space_weather/data/processed/space_weather_canonical.csv`
+  (6206 days, 2010-01-01..2026-12-28, per-day definitive/preliminary/
+  nowcast status, NaN preserved for missing F10.7).
+- Simulation: `space_weather_sim.csv` - same data plus explicitly
+  flagged linear imputation of 12 isolated missing F10.7 days
+  (`f107_obs_imputed` flag; geomagnetic indices never imputed).
+- Nowcast supplement: `swpc_nowcast.csv` (NOAA SWPC DSD F10.7 +
+  planetary-K 3-hourly ap, last ~30/8 days).
+- Raw files + SHA-256 + retrieval times under
+  `results/space_weather/data/raw/`.
+
+### Commands
+
+```
+python scripts/fetch_extended_space_weather.py
+python scripts/prepare_extended_space_weather.py
+python scripts/validate_space_weather_sources.py
+python -m orbit_sim.experiments.extended_space_weather_experiments
+python -m orbit_sim.visualization.extended_space_weather_visualization
+```
+
+Source comparison (NOAA vs GFZ overlap, WDC nowcast-vs-definitive,
+F10.7 obs-vs-adj) is written to
+`results/space_weather/source_comparison/`; extended experiment
+outputs to `results/space_weather_extended/`.
+
+Report: `docs/reports/EXTENDED_SPACE_WEATHER_DATA_REPORT.md`.

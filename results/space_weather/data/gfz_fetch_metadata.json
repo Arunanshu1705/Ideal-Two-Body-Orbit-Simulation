@@ -1,0 +1,20 @@
+{
+  "gfz_kp_ap_Ap_SN_F107_since_1932.txt": {
+    "url": "https://kp.gfz-potsdam.de/fileadmin/files_for_gfz_cms/Kp_ap_Ap_SN_F107_since_1932.txt",
+    "bytes": 5520256,
+    "sha256": "ea3158090ea9aded1aed491e2ace7740a277d66cb56f4cf445b4b1acae79d6f4",
+    "retrieved_utc": "2026-12-29T16:26:56.457386+00:00"
+  },
+  "gfz_kp_ap_Ap_SN_F107_nowcast.txt": {
+    "url": "https://kp.gfz-potsdam.de/fileadmin/files_for_gfz_cms/Kp_ap_Ap_SN_F107_nowcast.txt",
+    "bytes": 8362,
+    "sha256": "e3ccd489b42e665bfe6096603bc55674496fb8ff1d778d009530ce22902767de",
+    "retrieved_utc": "2026-12-29T16:26:57.592950+00:00"
+  },
+  "gfz_kp_ap_nowcast.txt": {
+    "url": "https://kp.gfz-potsdam.de/fileadmin/files_for_gfz_cms/Kp_ap_nowcast.txt",
+    "bytes": 16362,
+    "sha256": "869b38c3d50b66cf4a9cc8f16b7917d6be9024b4f96c9d965f68e94bf98182ce",
+    "retrieved_utc": "2026-12-29T16:27:01.756123+00:00"
+  }
+}

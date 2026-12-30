@@ -127,6 +127,11 @@ class SpaceWeatherSeries:
     source: str = ""
     interp: str = "step"          # 'step' | 'linear' (daily series only)
     boundary: str = "raise"       # 'raise' | 'edge'
+    # Stage 9: optional per-day provenance labels ('definitive',
+    # 'preliminary', 'nowcast', 'unknown', 'imputed') and free-form
+    # metadata dict (retrieval time, source URLs, imputation report).
+    status: object = None
+    meta: dict = field(default_factory=dict)
 
     def __post_init__(self):
         self.dates = np.asarray(self.dates, dtype="datetime64[D]")
@@ -166,11 +171,18 @@ class SpaceWeatherSeries:
                 raise ValueError(
                     f"{name} outside physical range "
                     f"({'(' if strict_lo else '['}{lo}, {hi}]")
+        if self.status is not None:
+            self.status = np.asarray(self.status)
+            if self.status.shape != (n,):
+                raise ValueError("status must have one label per day")
+        if self.meta is None:
+            self.meta = {}
 
     # -- construction -------------------------------------------------
     @classmethod
     def from_arrays(cls, dates, f107, f107a=None, ap=None, ap3h=None,
-                    source="", interp="step", boundary="raise"):
+                    source="", interp="step", boundary="raise",
+                    status=None, meta=None):
         """Build a series; f107a/ap3h are derived when not supplied."""
         dates = np.atleast_1d(np.asarray(dates, dtype="datetime64[D]"))
         f107 = np.asarray(f107, dtype=float)
@@ -184,7 +196,8 @@ class SpaceWeatherSeries:
         if ap3h is None:
             ap3h = np.repeat(ap[:, None] / 8.0, AP_HISTORY_INTERVALS, axis=1)
         return cls(dates=dates, f107=f107, f107a=f107a, ap=ap, ap3h=ap3h,
-                   source=source, interp=interp, boundary=boundary)
+                   source=source, interp=interp, boundary=boundary,
+                   status=status, meta=meta or {})
 
     @classmethod
     def from_ngdc_kp_ap(cls, text, source="NGDC KP_AP", interp="step",
@@ -402,11 +415,14 @@ class SpaceWeatherSeries:
         if not all(np.isfinite(ap_a)):
             raise EnvironmentDataExhaustedError(
                 "missing Ap history values (no substitution)")
-        return {"f107": f107, "f107a": f107a, "ap": ap,
-                "ap_a": ap_a, "utc": utc, "day_index": i}
+        out = {"f107": f107, "f107a": f107a, "ap": ap,
+               "ap_a": ap_a, "utc": utc, "day_index": i}
+        if self.status is not None:
+            out["status"] = str(self.status[i])
+        return out
 
     def summary(self):
-        return {
+        s = {
             "source": self.source,
             "coverage_start": self.start_utc.isoformat(),
             "coverage_end": self.end_utc.isoformat(),
@@ -420,6 +436,11 @@ class SpaceWeatherSeries:
             "interp": self.interp,
             "boundary": self.boundary,
         }
+        if self.status is not None:
+            vals, counts = np.unique(self.status, return_counts=True)
+            s["status_counts"] = {str(v): int(c)
+                                  for v, c in zip(vals, counts)}
+        return s
 
 
 # ---------------------------------------------------------------------------
@@ -491,5 +512,6 @@ class SpaceWeatherAtmosphereProvider:
             state_out["space_weather"] = {
                 "f107": env["f107"], "f107a": env["f107a"],
                 "ap": env["ap"], "ap_a": env["ap_a"],
+                "status": env.get("status"),
             }
         return state["rho_kg_m3"]
