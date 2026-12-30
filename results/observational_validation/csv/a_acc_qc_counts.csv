@@ -1,0 +1,3 @@
+accepted,altitude_range,density_finite_positive,env_available,env_definitive_only,lat_lon_range,no_duplicate_time,qc,time_finite,total,validity_flag_nominal
+143523,0,37917,0,,0,0,relaxed,0,181440,0
+100920,0,37917,0,42603,0,0,strict,0,181440,0

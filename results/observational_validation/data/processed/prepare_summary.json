@@ -1,0 +1,409 @@
+{
+  "n_windows": 27,
+  "windows": {
+    "acc_a:w06_storm_2024may": {
+      "n": 60480,
+      "dataset": "SW_OPER_DNSAACC_2_",
+      "satellite": "A",
+      "product": "acc",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\acc_a_w06_storm_2024may\\observations.csv",
+      "time_start": "2024-05-07T00:00:00.000000",
+      "time_end": "2024-05-13T23:59:50.000000",
+      "alt_range_m": [
+        471525.1572836228,
+        501074.3159424793
+      ],
+      "n_flag_anomalous": 0
+    },
+    "acc_a:w07_solarmax_2024aug": {
+      "n": 60480,
+      "dataset": "SW_OPER_DNSAACC_2_",
+      "satellite": "A",
+      "product": "acc",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\acc_a_w07_solarmax_2024aug\\observations.csv",
+      "time_start": "2024-08-15T00:00:00.000000",
+      "time_end": "2024-08-21T23:59:50.000000",
+      "alt_range_m": [
+        465364.12747142557,
+        495173.9993284084
+      ],
+      "n_flag_anomalous": 0
+    },
+    "acc_a:w09_acc_2024jan": {
+      "n": 60480,
+      "dataset": "SW_OPER_DNSAACC_2_",
+      "satellite": "A",
+      "product": "acc",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\acc_a_w09_acc_2024jan\\observations.csv",
+      "time_start": "2024-01-15T00:00:00.000000",
+      "time_end": "2024-01-21T23:59:50.000000",
+      "alt_range_m": [
+        477694.3561318945,
+        507225.21589983907
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_a:w01_storm_2017sep": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "satellite": "A",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_a_w01_storm_2017sep\\observations.csv",
+      "time_start": "2017-09-08T00:00:00.000000",
+      "time_end": "2017-09-14T23:59:30.000000",
+      "alt_range_m": [
+        440252.50716548413,
+        470165.77030077204
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_a:w02_quiet_2019jul": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "satellite": "A",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_a_w02_quiet_2019jul\\observations.csv",
+      "time_start": "2019-07-15T00:00:00.000000",
+      "time_end": "2019-07-21T23:59:30.000000",
+      "alt_range_m": [
+        436071.0563825108,
+        465279.9858177081
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_a:w03_quiet_2020jun": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "satellite": "A",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_a_w03_quiet_2020jun\\observations.csv",
+      "time_start": "2020-06-15T00:00:00.000000",
+      "time_end": "2020-06-21T23:59:30.000000",
+      "alt_range_m": [
+        433907.1215412067,
+        464031.0118361786
+      ],
+      "n_flag_anomalous": 80
+    },
+    "pod_a:w04_rising_2021nov": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "satellite": "A",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_a_w04_rising_2021nov\\observations.csv",
+      "time_start": "2021-11-04T00:00:00.000000",
+      "time_end": "2021-11-10T23:59:30.000000",
+      "alt_range_m": [
+        428657.2490962604,
+        458500.5372474687
+      ],
+      "n_flag_anomalous": 160
+    },
+    "pod_a:w05_elev_2022dec": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "satellite": "A",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_a_w05_elev_2022dec\\observations.csv",
+      "time_start": "2022-12-20T00:00:00.000000",
+      "time_end": "2022-12-26T23:59:30.000000",
+      "alt_range_m": [
+        464995.8774574436,
+        494927.00934165437
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_a:w06_storm_2024may": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "satellite": "A",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_a_w06_storm_2024may\\observations.csv",
+      "time_start": "2024-05-07T00:00:00.000000",
+      "time_end": "2024-05-13T23:59:30.000000",
+      "alt_range_m": [
+        471528.4128277404,
+        501074.3159424793
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_a:w07_solarmax_2024aug": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "satellite": "A",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_a_w07_solarmax_2024aug\\observations.csv",
+      "time_start": "2024-08-15T00:00:00.000000",
+      "time_end": "2024-08-21T23:59:30.000000",
+      "alt_range_m": [
+        465366.6943233656,
+        495170.1959547475
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_a:w08_highap_2025jun": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "satellite": "A",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_a_w08_highap_2025jun\\observations.csv",
+      "time_start": "2025-06-15T00:00:00.000000",
+      "time_end": "2025-06-21T23:59:30.000000",
+      "alt_range_m": [
+        440335.21613034233,
+        470125.38432783633
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_b:w01_storm_2017sep": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "satellite": "B",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_b_w01_storm_2017sep\\observations.csv",
+      "time_start": "2017-09-08T00:00:00.000000",
+      "time_end": "2017-09-14T23:59:30.000000",
+      "alt_range_m": [
+        503862.734741522,
+        534490.0522192977
+      ],
+      "n_flag_anomalous": 40
+    },
+    "pod_b:w02_quiet_2019jul": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "satellite": "B",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_b_w02_quiet_2019jul\\observations.csv",
+      "time_start": "2019-07-15T00:00:00.000000",
+      "time_end": "2019-07-21T23:59:30.000000",
+      "alt_range_m": [
+        502051.62186423596,
+        532832.7998786615
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_b:w03_quiet_2020jun": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "satellite": "B",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_b_w03_quiet_2020jun\\observations.csv",
+      "time_start": "2020-06-15T00:00:00.000000",
+      "time_end": "2020-06-21T23:59:30.000000",
+      "alt_range_m": [
+        501526.39226155914,
+        531271.1459941184
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_b:w04_rising_2021nov": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "satellite": "B",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_b_w04_rising_2021nov\\observations.csv",
+      "time_start": "2021-11-04T00:00:00.000000",
+      "time_end": "2021-11-10T23:59:30.000000",
+      "alt_range_m": [
+        500466.3682845887,
+        530952.7482058676
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_b:w05_elev_2022dec": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "satellite": "B",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_b_w05_elev_2022dec\\observations.csv",
+      "time_start": "2022-12-20T00:00:00.000000",
+      "time_end": "2022-12-26T23:59:30.000000",
+      "alt_range_m": [
+        503448.10103823245,
+        532785.3585980395
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_b:w06_storm_2024may": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "satellite": "B",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_b_w06_storm_2024may\\observations.csv",
+      "time_start": "2024-05-07T00:00:00.000000",
+      "time_end": "2024-05-13T23:59:30.000000",
+      "alt_range_m": [
+        507178.96523846965,
+        536870.9127350552
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_b:w07_solarmax_2024aug": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "satellite": "B",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_b_w07_solarmax_2024aug\\observations.csv",
+      "time_start": "2024-08-15T00:00:00.000000",
+      "time_end": "2024-08-21T23:59:30.000000",
+      "alt_range_m": [
+        504015.27100846544,
+        534106.8257779488
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_b:w08_highap_2025jun": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "satellite": "B",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_b_w08_highap_2025jun\\observations.csv",
+      "time_start": "2025-06-15T00:00:00.000000",
+      "time_end": "2025-06-21T23:59:30.000000",
+      "alt_range_m": [
+        491216.8047891781,
+        520897.7469641678
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_c:w01_storm_2017sep": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "satellite": "C",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_c_w01_storm_2017sep\\observations.csv",
+      "time_start": "2017-09-08T00:00:00.000000",
+      "time_end": "2017-09-14T23:59:30.000000",
+      "alt_range_m": [
+        440253.11889577657,
+        470168.9499040684
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_c:w02_quiet_2019jul": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "satellite": "C",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_c_w02_quiet_2019jul\\observations.csv",
+      "time_start": "2019-07-15T00:00:00.000000",
+      "time_end": "2019-07-21T23:59:30.000000",
+      "alt_range_m": [
+        436082.27382324357,
+        465276.5920218127
+      ],
+      "n_flag_anomalous": 960
+    },
+    "pod_c:w03_quiet_2020jun": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "satellite": "C",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_c_w03_quiet_2020jun\\observations.csv",
+      "time_start": "2020-06-15T00:00:00.000000",
+      "time_end": "2020-06-21T23:59:30.000000",
+      "alt_range_m": [
+        433910.82074328046,
+        464040.3625437096
+      ],
+      "n_flag_anomalous": 270
+    },
+    "pod_c:w04_rising_2021nov": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "satellite": "C",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_c_w04_rising_2021nov\\observations.csv",
+      "time_start": "2021-11-04T00:00:00.000000",
+      "time_end": "2021-11-10T23:59:30.000000",
+      "alt_range_m": [
+        428631.4415941583,
+        458471.185785274
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_c:w05_elev_2022dec": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "satellite": "C",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_c_w05_elev_2022dec\\observations.csv",
+      "time_start": "2022-12-20T00:00:00.000000",
+      "time_end": "2022-12-26T23:59:30.000000",
+      "alt_range_m": [
+        465006.45121189486,
+        494930.0304429978
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_c:w06_storm_2024may": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "satellite": "C",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_c_w06_storm_2024may\\observations.csv",
+      "time_start": "2024-05-07T00:00:00.000000",
+      "time_end": "2024-05-13T23:59:30.000000",
+      "alt_range_m": [
+        471538.59804617986,
+        501033.70083292667
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_c:w07_solarmax_2024aug": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "satellite": "C",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_c_w07_solarmax_2024aug\\observations.csv",
+      "time_start": "2024-08-15T00:00:00.000000",
+      "time_end": "2024-08-21T23:59:30.000000",
+      "alt_range_m": [
+        465369.00750584714,
+        495188.6276864642
+      ],
+      "n_flag_anomalous": 0
+    },
+    "pod_c:w08_highap_2025jun": {
+      "n": 20160,
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "satellite": "C",
+      "product": "pod",
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\windows\\pod_c_w08_highap_2025jun\\observations.csv",
+      "time_start": "2025-06-15T00:00:00.000000",
+      "time_end": "2025-06-21T23:59:30.000000",
+      "alt_range_m": [
+        440327.79834953323,
+        470133.9771100981
+      ],
+      "n_flag_anomalous": 0
+    }
+  },
+  "totals": {
+    "A_acc": {
+      "n": 181440,
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\swarm_a_acc_all.csv",
+      "start": "2024-01-15T00:00:00.000000",
+      "end": "2024-08-21T23:59:50.000000"
+    },
+    "A_pod": {
+      "n": 161280,
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\swarm_a_pod_all.csv",
+      "start": "2017-09-08T00:00:00.000000",
+      "end": "2025-06-21T23:59:30.000000"
+    },
+    "B_pod": {
+      "n": 161280,
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\swarm_b_pod_all.csv",
+      "start": "2017-09-08T00:00:00.000000",
+      "end": "2025-06-21T23:59:30.000000"
+    },
+    "C_pod": {
+      "n": 161280,
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\observational_validation\\data\\processed\\swarm_c_pod_all.csv",
+      "start": "2017-09-08T00:00:00.000000",
+      "end": "2025-06-21T23:59:30.000000"
+    }
+  }
+}

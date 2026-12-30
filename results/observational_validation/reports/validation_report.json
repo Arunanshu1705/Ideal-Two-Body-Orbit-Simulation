@@ -1,0 +1,71 @@
+{
+  "n_checks": 13,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "raw_payloads_checksums",
+      "ok": true,
+      "detail": "28 files verified, 0 bad/missing"
+    },
+    {
+      "check": "hapi_metadata",
+      "ok": true,
+      "detail": "4 datasets documented"
+    },
+    {
+      "check": "prepare_summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "observations_parsed",
+      "ok": true,
+      "detail": "665,280 observations across windows"
+    },
+    {
+      "check": "experiment_summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "experiment_sets",
+      "ok": true,
+      "detail": "4 satellite/product sets"
+    },
+    {
+      "check": "metrics_finite_A_acc",
+      "ok": true,
+      "detail": "median_log=0.3041819572186847"
+    },
+    {
+      "check": "metrics_finite_A_pod",
+      "ok": true,
+      "detail": "median_log=0.4180766366824614"
+    },
+    {
+      "check": "metrics_finite_B_pod",
+      "ok": true,
+      "detail": "median_log=0.4238024703526174"
+    },
+    {
+      "check": "metrics_finite_C_pod",
+      "ok": true,
+      "detail": "median_log=0.41396935244287836"
+    },
+    {
+      "check": "orbitmean_metrics",
+      "ok": true,
+      "detail": "orbit-mean metrics finite for POD sets"
+    },
+    {
+      "check": "qc_strict_subset_relaxed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "comparison_csvs",
+      "ok": true,
+      "detail": "4 comparison tables"
+    }
+  ]
+}

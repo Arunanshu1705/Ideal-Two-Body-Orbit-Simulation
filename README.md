@@ -460,3 +460,45 @@ F10.7 obs-vs-adj) is written to
 outputs to `results/space_weather_extended/`.
 
 Report: `docs/reports/EXTENDED_SPACE_WEATHER_DATA_REPORT.md`.
+
+## Stage 10: Satellite Observational Validation of NRLMSISE-00
+
+Stage 10 validates the NRLMSISE-00 density prediction against
+independent satellite-derived observations from the ESA Swarm
+thermospheric-density products (uncalibrated baseline — no parameter
+tuning).
+
+### Data
+
+- Primary: `SW_OPER_DNSxPOD_2_` (Swarm-A/B/C), GPS-POD-derived
+  density, 30 s cadence, with `density_orbitmean` and `validity_flag`.
+- Secondary: `SW_OPER_DNSAACC_2_` (Swarm-A), accelerometer-derived
+  density, 10 s cadence, kept strictly separate.
+- Access: official unauthenticated VirES-for-Swarm HAPI endpoint
+  (`https://vires.services/hapi`); raw CDF files are account-gated on
+  swarm-diss (documented limitation).  Every raw payload is preserved
+  with SHA-256 checksums and retrieval metadata.
+- Sampling: eight 7-day windows (2017-09 .. 2025-06) spanning storms,
+  quiet solar-minimum, rising and solar-maximum conditions, all inside
+  Stage 9 environmental coverage.  ~665k observations total.
+
+### Headline result
+
+NRLMSISE-00 overpredicts observed density by a geometric-mean factor
+~1.58 at Swarm altitudes (430-520 km), with the bias largest at solar
+minimum (geomean ~2.1 for F10.7 < 70) and smallest during storms.
+POD and ACC observed densities agree to ~1.7% on overlapping daily
+means.  See `docs/reports/OBSERVATIONAL_DRAG_VALIDATION_REPORT.md`.
+
+### Commands
+
+```
+python scripts/fetch_swarm_observations.py
+python scripts/prepare_observational_validation.py
+python -m orbit_sim.experiments.observational_validation_experiments --canonical-check
+python -m orbit_sim.visualization.observational_validation_visualization
+python scripts/validate_observational_validation.py
+```
+
+Outputs: `results/observational_validation/` (raw payloads, processed
+CSVs/npz, comparison tables, metrics, 15 plots, validation report).
