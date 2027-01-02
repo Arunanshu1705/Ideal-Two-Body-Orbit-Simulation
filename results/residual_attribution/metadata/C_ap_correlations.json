@@ -1,0 +1,9 @@
+{
+  "pearson_e_vs_ap_feature": {
+    "ap": -0.06870633053591994,
+    "ap_24h": -0.05057987069763758,
+    "ap_48h": 0.016087660708632066,
+    "ap_72h": 0.026715917193760028
+  },
+  "note": "associations only; lagged Ap uses trailing means"
+}

@@ -1,0 +1,60 @@
+{
+  "generated_utc": "2027-01-02T10:04:48.040978+00:00",
+  "runtime_s": 305.1993496000068,
+  "n_records": 1036499,
+  "n_pod": 842925,
+  "n_acc": 193574,
+  "n_windows": 15,
+  "ap_correlations": {
+    "ap": -0.06870633053591994,
+    "ap_24h": -0.05057987069763758,
+    "ap_48h": 0.016087660708632066,
+    "ap_72h": 0.026715917193760028
+  },
+  "alt_drift_correlations": {
+    "A": 0.0840047895375956,
+    "B": 0.2233938727068766,
+    "C": 0.07407155671159708,
+    "pooled": 0.05561233101753204
+  },
+  "matched_cells": {
+    "n_cells": 67,
+    "median_spread": 0.4108703647265296,
+    "p90_spread": 0.6614176184116678,
+    "median_std": 0.16683864865937198
+  },
+  "attribution_models": {
+    "M0_intercept": {
+      "mean_rmsle": 0.3049997381524288,
+      "n_folds": 14
+    },
+    "M1_geometry_env": {
+      "mean_rmsle": 0.35224476691523343,
+      "n_folds": 14
+    },
+    "M2_plus_ap_lags": {
+      "mean_rmsle": 0.3724238761575086,
+      "n_folds": 14
+    },
+    "M3_plus_season": {
+      "mean_rmsle": 0.3677586251246691,
+      "n_folds": 14
+    },
+    "M4_plus_time": {
+      "mean_rmsle": 0.38447335175577113,
+      "n_folds": 14
+    },
+    "M5_plus_satellite": {
+      "mean_rmsle": 0.3667609802487891,
+      "n_folds": 14
+    }
+  },
+  "experiment_J": {
+    "status": "ok",
+    "n_evaluated": 84293,
+    "n_failed": 0,
+    "stride": 10,
+    "inputs": "SET SOLFSMY.TXT + DTCFILE.TXT (F10.7/S10.7/M10.7/Y10.7 + dTc); different drivers than NRLMSISE-00",
+    "implementation": "pyatmos 1.2.7 (MIT) JB2008"
+  }
+}

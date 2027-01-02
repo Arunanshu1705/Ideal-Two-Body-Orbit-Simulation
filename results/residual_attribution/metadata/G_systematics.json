@@ -1,0 +1,11 @@
+{
+  "alt_vs_mean_e_pearson": {
+    "A": 0.0840047895375956,
+    "B": 0.2233938727068766,
+    "C": 0.07407155671159708,
+    "pooled": 0.05561233101753204
+  },
+  "product_version": "SW_OPER_DNSxPOD_2_ / DNSxACC_2_ constant across all windows",
+  "cadence": "POD 30 s, ACC 10 s (HAPI metadata)",
+  "note": "altitude drift is a real secular change (orbit maintenance); correlation is not causation"
+}

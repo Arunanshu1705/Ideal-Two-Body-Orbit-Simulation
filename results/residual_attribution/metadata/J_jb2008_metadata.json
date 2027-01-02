@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "n_evaluated": 84293,
+  "n_failed": 0,
+  "stride": 10,
+  "inputs": "SET SOLFSMY.TXT + DTCFILE.TXT (F10.7/S10.7/M10.7/Y10.7 + dTc); different drivers than NRLMSISE-00",
+  "implementation": "pyatmos 1.2.7 (MIT) JB2008"
+}

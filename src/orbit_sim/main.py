@@ -262,6 +262,13 @@ if __name__ == "__main__":
             calibration_transferability_visualization
         calibration_transferability.run_all()
         calibration_transferability_visualization.main()
+    elif "--attribution" in sys.argv:
+        from orbit_sim.experiments import \
+            thermosphere_residual_attribution
+        from orbit_sim.visualization import \
+            thermosphere_residual_visualization
+        thermosphere_residual_attribution.run_all()
+        thermosphere_residual_visualization.main()
     elif "--calibration" in sys.argv:
         from orbit_sim.experiments import calibration_experiments
         from orbit_sim.visualization import calibration_visualization

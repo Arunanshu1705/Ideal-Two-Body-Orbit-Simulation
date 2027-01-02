@@ -572,3 +572,40 @@ python main.py --transferability
 
 Outputs: `results/calibration_transferability/` (raw payloads +
 checksums, comparison CSVs, metrics, bootstrap, metadata, 14 plots).
+## Stage 13: Temporal Residual Attribution
+
+Stage 13 investigates *why* the NRLMSISE-00 density residual
+(e_log = ln(rho_model/rho_obs), uncalibrated) varies across the
+combined Stage-10/11 + Stage-12 observational dataset (1,036,499
+records, 14 named 7-day windows 2014-12..2026-08 plus one ACC-only
+window). Experiments A-J cover temporal characterisation, solar-cycle
+and geomagnetic-history analysis, geophysical/orbital-geometry
+attribution, matched-condition comparisons, observational
+systematics, POD-vs-ACC, interpretable statistical attribution models
+(leave-one-window-out), and an independent JB2008 comparison
+(pyatmos/SET drivers, 84k POD records).
+
+Headline findings: the residual is worst at solar minimum (F10.7
+60-80 sfu -> geomean ~2.0) and best near maximum (~1.24); lagged Ap
+adds little and is confounded with the solar cycle; matched-condition
+cells retain a median window spread of 0.41 in mean log-residual; all
+incremental covariate models *degrade* out-of-window RMSLE vs an
+intercept baseline; JB2008 reproduces the same epoch pattern
+(per-window residual correlation 0.37-0.81), so the temporal
+variation is not NRLMSISE-00-specific. Classification: a shared
+cross-model/observational component plus a solar-activity-level
+dependence; no measured covariate predicts the window-level offset.
+
+See docs/reports/THERMOSPHERE_TEMPORAL_RESIDUAL_ATTRIBUTION_REPORT.md.
+
+Reproduce:
+
+\python -m orbit_sim.experiments.thermosphere_residual_attribution
+python -m orbit_sim.visualization.thermosphere_residual_visualization
+python main.py --attribution
+python -m pytest tests/test_thermosphere_residual_attribution.py -q
+\
+Outputs: results/residual_attribution/ (metrics, metadata, JB2008
+index cache, 10 plots). Requires pyatmos for experiment J
+(ENABLE_IERS_LOAD=false). Stage 10-12 results and the Stage-11 C=0.601
+artifact are unchanged; uncalibrated NRLMSISE-00 remains default.
