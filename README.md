@@ -543,3 +543,32 @@ python -m pytest tests/test_msis_calibration.py -q
 Outputs: `results/calibration/` (artifacts, metrics, predictions,
 bootstrap, metadata, 18 plots).  The original NRLMSISE-00 provider is
 unchanged; calibration is opt-in via `CalibratedDensityProvider`.
+## Stage 12: Calibration Transferability Analysis
+
+Stage 12 tests whether the Stage-11 correction (C = 0.601) generalizes
+to independent periods, using six NEW Swarm windows (2014-12 ..
+2026-08, ~411k observations never used for Stage-11 fitting) plus the
+existing dataset.
+
+### Result
+
+The NRLMSISE-00 bias is strongly time-dependent: window corrections
+range 0.43-1.03.  The Stage-11 constant degrades RMSLE on 4 of 6 new
+windows (up to 3x worse) - it only helps where the uncalibrated bias is
+already large.  Cross-satellite transfer is perfect, confirming the
+variation is temporal, not instrumental.  Classification: period-
+specific.  Uncalibrated NRLMSISE-00 remains the recommended default.
+See `docs/reports/NRLMSISE00_CALIBRATION_TRANSFERABILITY_REPORT.md`.
+
+### Commands
+
+```
+python scripts/fetch_transferability_observations.py
+python scripts/prepare_transferability_observations.py
+python -m orbit_sim.experiments.calibration_transferability
+python -m orbit_sim.visualization.calibration_transferability_visualization
+python main.py --transferability
+```
+
+Outputs: `results/calibration_transferability/` (raw payloads +
+checksums, comparison CSVs, metrics, bootstrap, metadata, 14 plots).

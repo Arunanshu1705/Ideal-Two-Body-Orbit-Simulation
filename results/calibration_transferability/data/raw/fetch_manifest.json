@@ -1,0 +1,729 @@
+{
+  "retrieved_utc": "2027-01-02T09:22:56.082907+00:00",
+  "hapi_base": "https://vires.services/hapi",
+  "windows": [
+    [
+      "t01_early_2014dec",
+      "2014-12-15T00:00:00Z",
+      "2014-12-22T00:00:00Z"
+    ],
+    [
+      "t02_high_2015sep",
+      "2015-09-15T00:00:00Z",
+      "2015-09-22T00:00:00Z"
+    ],
+    [
+      "t03_low_2016mar",
+      "2016-03-15T00:00:00Z",
+      "2016-03-22T00:00:00Z"
+    ],
+    [
+      "t04_recent_2025sep",
+      "2025-09-15T00:00:00Z",
+      "2025-09-22T00:00:00Z"
+    ],
+    [
+      "t05_recent_2026mar",
+      "2026-03-15T00:00:00Z",
+      "2026-03-22T00:00:00Z"
+    ],
+    [
+      "t06_recent_2026aug",
+      "2026-08-15T00:00:00Z",
+      "2026-08-22T00:00:00Z"
+    ]
+  ],
+  "datasets": {
+    "SW_OPER_DNSAPOD_2_": {
+      "HAPI": "3.0",
+      "status": {
+        "code": 1200,
+        "message": "OK"
+      },
+      "x_dataset": "SW_OPER_DNSAPOD_2_",
+      "x_datasetType": "SW_DNSxPOD_2_",
+      "startDate": "2014-01-01T00:00:00Z",
+      "stopDate": "2026-09-30T23:59:30Z",
+      "cadence": "PT30S",
+      "x_maxTimeSelection": "P150D",
+      "modificationDate": "2026-10-21T14:41:43.100Z",
+      "description": "Swarm A thermosphere density observations derived from precise orbit determination data only",
+      "x_dataTerms": "This dataset is provided by the European Space Agency and it is subject to terms condition described in https://vires.services/data_terms.",
+      "resourceURL": "https://swarmhandbook.earth.esa.int/catalogue/SW_DNSxPOD_2_",
+      "parameters": [
+        {
+          "name": "Timestamp",
+          "description": "Time of observation, UTC",
+          "units": "UTC",
+          "type": "isotime",
+          "length": 24,
+          "x_standard": "UTC",
+          "x_epoch": "1970-01-01T00:00:00Z",
+          "x_unit": "ms",
+          "x_type": "int64",
+          "fill": null
+        },
+        {
+          "name": "Latitude_GD",
+          "description": "GRS80 geodetic latitude",
+          "units": "deg",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "Longitude_GD",
+          "description": "GRS80 geodetic longitude",
+          "units": "deg",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "Height_GD",
+          "description": "GRS80 latitude",
+          "units": "m",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "local_solar_time",
+          "description": "Local solar time",
+          "units": "h",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "density",
+          "description": "Mass density",
+          "units": "kg/m3",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "density_orbitmean",
+          "description": "Orbit average of mass density",
+          "units": "kg/m3",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "validity_flag",
+          "description": "0 = nominal data, 1 = anomalous data",
+          "units": null,
+          "type": "integer",
+          "x_type": "int8",
+          "fill": null
+        }
+      ],
+      "_source_url": "https://vires.services/hapi/info?dataset=SW_OPER_DNSAPOD_2_",
+      "_retrieved_utc": "2027-01-02T09:22:56.865438+00:00",
+      "_raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\hapi_info_SW_OPER_DNSAPOD_2_.json",
+      "_sha256": "17ccced134a05fee2fd991acf6c1dbd44f166ed8239cf6435af11e3cef2c69ac",
+      "coverage": {
+        "start": "2014-01-01T00:00:00Z",
+        "stop": "2026-09-30T23:59:30Z",
+        "cadence": "PT30S"
+      }
+    },
+    "SW_OPER_DNSBPOD_2_": {
+      "HAPI": "3.0",
+      "status": {
+        "code": 1200,
+        "message": "OK"
+      },
+      "x_dataset": "SW_OPER_DNSBPOD_2_",
+      "x_datasetType": "SW_DNSxPOD_2_",
+      "startDate": "2014-01-01T00:00:00Z",
+      "stopDate": "2026-09-30T23:59:30Z",
+      "cadence": "PT30S",
+      "x_maxTimeSelection": "P150D",
+      "modificationDate": "2026-10-21T14:41:43.126Z",
+      "description": "Swarm B thermosphere density observations derived from precise orbit determination data only",
+      "x_dataTerms": "This dataset is provided by the European Space Agency and it is subject to terms condition described in https://vires.services/data_terms.",
+      "resourceURL": "https://swarmhandbook.earth.esa.int/catalogue/SW_DNSxPOD_2_",
+      "parameters": [
+        {
+          "name": "Timestamp",
+          "description": "Time of observation, UTC",
+          "units": "UTC",
+          "type": "isotime",
+          "length": 24,
+          "x_standard": "UTC",
+          "x_epoch": "1970-01-01T00:00:00Z",
+          "x_unit": "ms",
+          "x_type": "int64",
+          "fill": null
+        },
+        {
+          "name": "Latitude_GD",
+          "description": "GRS80 geodetic latitude",
+          "units": "deg",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "Longitude_GD",
+          "description": "GRS80 geodetic longitude",
+          "units": "deg",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "Height_GD",
+          "description": "GRS80 latitude",
+          "units": "m",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "local_solar_time",
+          "description": "Local solar time",
+          "units": "h",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "density",
+          "description": "Mass density",
+          "units": "kg/m3",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "density_orbitmean",
+          "description": "Orbit average of mass density",
+          "units": "kg/m3",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "validity_flag",
+          "description": "0 = nominal data, 1 = anomalous data",
+          "units": null,
+          "type": "integer",
+          "x_type": "int8",
+          "fill": null
+        }
+      ],
+      "_source_url": "https://vires.services/hapi/info?dataset=SW_OPER_DNSBPOD_2_",
+      "_retrieved_utc": "2027-01-02T09:23:17.701649+00:00",
+      "_raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\hapi_info_SW_OPER_DNSBPOD_2_.json",
+      "_sha256": "d717770201326a92f9697d0b4c767374fa1fdd25ae75c31b760605f0f4ed1b14",
+      "coverage": {
+        "start": "2014-01-01T00:00:00Z",
+        "stop": "2026-09-30T23:59:30Z",
+        "cadence": "PT30S"
+      }
+    },
+    "SW_OPER_DNSCPOD_2_": {
+      "HAPI": "3.0",
+      "status": {
+        "code": 1200,
+        "message": "OK"
+      },
+      "x_dataset": "SW_OPER_DNSCPOD_2_",
+      "x_datasetType": "SW_DNSxPOD_2_",
+      "startDate": "2014-01-01T00:00:00Z",
+      "stopDate": "2026-09-30T23:59:30Z",
+      "cadence": "PT30S",
+      "x_maxTimeSelection": "P150D",
+      "modificationDate": "2026-10-21T14:41:43.150Z",
+      "description": "Swarm C thermosphere density observations derived from precise orbit determination data only",
+      "x_dataTerms": "This dataset is provided by the European Space Agency and it is subject to terms condition described in https://vires.services/data_terms.",
+      "resourceURL": "https://swarmhandbook.earth.esa.int/catalogue/SW_DNSxPOD_2_",
+      "parameters": [
+        {
+          "name": "Timestamp",
+          "description": "Time of observation, UTC",
+          "units": "UTC",
+          "type": "isotime",
+          "length": 24,
+          "x_standard": "UTC",
+          "x_epoch": "1970-01-01T00:00:00Z",
+          "x_unit": "ms",
+          "x_type": "int64",
+          "fill": null
+        },
+        {
+          "name": "Latitude_GD",
+          "description": "GRS80 geodetic latitude",
+          "units": "deg",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "Longitude_GD",
+          "description": "GRS80 geodetic longitude",
+          "units": "deg",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "Height_GD",
+          "description": "GRS80 latitude",
+          "units": "m",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "local_solar_time",
+          "description": "Local solar time",
+          "units": "h",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "density",
+          "description": "Mass density",
+          "units": "kg/m3",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "density_orbitmean",
+          "description": "Orbit average of mass density",
+          "units": "kg/m3",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "validity_flag",
+          "description": "0 = nominal data, 1 = anomalous data",
+          "units": null,
+          "type": "integer",
+          "x_type": "int8",
+          "fill": null
+        }
+      ],
+      "_source_url": "https://vires.services/hapi/info?dataset=SW_OPER_DNSCPOD_2_",
+      "_retrieved_utc": "2027-01-02T09:23:36.521919+00:00",
+      "_raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\hapi_info_SW_OPER_DNSCPOD_2_.json",
+      "_sha256": "7113d0443b30ff0d3a625b3fdb6d3143f4920abecfd1bb66eb779d048294bd35",
+      "coverage": {
+        "start": "2014-01-01T00:00:00Z",
+        "stop": "2026-09-30T23:59:30Z",
+        "cadence": "PT30S"
+      }
+    },
+    "SW_OPER_DNSAACC_2_": {
+      "HAPI": "3.0",
+      "status": {
+        "code": 1200,
+        "message": "OK"
+      },
+      "x_dataset": "SW_OPER_DNSAACC_2_",
+      "x_datasetType": "SW_DNSxACC_2_",
+      "startDate": "2014-02-01T00:00:00Z",
+      "stopDate": "2025-11-30T23:59:50Z",
+      "cadence": "PT10S",
+      "x_maxTimeSelection": "P50D",
+      "modificationDate": "2026-10-07T18:42:04.517Z",
+      "description": "Swarm A thermosphere density observations derived from precise orbit determination data and accelerometer data",
+      "x_dataTerms": "This dataset is provided by the European Space Agency and it is subject to terms condition described in https://vires.services/data_terms.",
+      "resourceURL": "https://swarmhandbook.earth.esa.int/catalogue/SW_DNSxACC_2_",
+      "parameters": [
+        {
+          "name": "Timestamp",
+          "description": "Time of observation, UTC",
+          "units": "UTC",
+          "type": "isotime",
+          "length": 24,
+          "x_standard": "UTC",
+          "x_epoch": "1970-01-01T00:00:00Z",
+          "x_unit": "ms",
+          "x_type": "int64",
+          "fill": null
+        },
+        {
+          "name": "Latitude_GD",
+          "description": "GRS80 geodetic latitude",
+          "units": "deg",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "Longitude_GD",
+          "description": "GRS80 geodetic longitude",
+          "units": "deg",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "Height_GD",
+          "description": "GRS80 latitude",
+          "units": "m",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "local_solar_time",
+          "description": "Local solar time",
+          "units": "h",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "density",
+          "description": "Mass density",
+          "units": "kg/m3",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        }
+      ],
+      "_source_url": "https://vires.services/hapi/info?dataset=SW_OPER_DNSAACC_2_",
+      "_retrieved_utc": "2027-01-02T09:23:59.031617+00:00",
+      "_raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\hapi_info_SW_OPER_DNSAACC_2_.json",
+      "_sha256": "788dab033bf559b37f09ff16acc17dce982fdf3007547cb5cf5649c9ad15e4a5",
+      "coverage": {
+        "start": "2014-02-01T00:00:00Z",
+        "stop": "2025-11-30T23:59:50Z",
+        "cadence": "PT10S"
+      }
+    },
+    "SW_OPER_DNSCACC_2_": {
+      "HAPI": "3.0",
+      "status": {
+        "code": 1200,
+        "message": "OK"
+      },
+      "x_dataset": "SW_OPER_DNSCACC_2_",
+      "x_datasetType": "SW_DNSxACC_2_",
+      "startDate": "2014-02-01T00:00:00Z",
+      "stopDate": "2026-05-31T23:59:50Z",
+      "cadence": "PT10S",
+      "x_maxTimeSelection": "P50D",
+      "modificationDate": "2026-10-22T22:41:41.521Z",
+      "description": "Swarm C thermosphere density observations derived from precise orbit determination data and accelerometer data",
+      "x_dataTerms": "This dataset is provided by the European Space Agency and it is subject to terms condition described in https://vires.services/data_terms.",
+      "resourceURL": "https://swarmhandbook.earth.esa.int/catalogue/SW_DNSxACC_2_",
+      "parameters": [
+        {
+          "name": "Timestamp",
+          "description": "Time of observation, UTC",
+          "units": "UTC",
+          "type": "isotime",
+          "length": 24,
+          "x_standard": "UTC",
+          "x_epoch": "1970-01-01T00:00:00Z",
+          "x_unit": "ms",
+          "x_type": "int64",
+          "fill": null
+        },
+        {
+          "name": "Latitude_GD",
+          "description": "GRS80 geodetic latitude",
+          "units": "deg",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "Longitude_GD",
+          "description": "GRS80 geodetic longitude",
+          "units": "deg",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "Height_GD",
+          "description": "GRS80 latitude",
+          "units": "m",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "local_solar_time",
+          "description": "Local solar time",
+          "units": "h",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        },
+        {
+          "name": "density",
+          "description": "Mass density",
+          "units": "kg/m3",
+          "type": "double",
+          "x_type": "float64",
+          "fill": null
+        }
+      ],
+      "_source_url": "https://vires.services/hapi/info?dataset=SW_OPER_DNSCACC_2_",
+      "_retrieved_utc": "2027-01-02T09:24:00.487298+00:00",
+      "_raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\hapi_info_SW_OPER_DNSCACC_2_.json",
+      "_sha256": "255930093869ded032d5203e37205f7b722ecc2133e2d284a29e7bd3e1e3ec22",
+      "coverage": {
+        "start": "2014-02-01T00:00:00Z",
+        "stop": "2026-05-31T23:59:50Z",
+        "cadence": "PT10S"
+      }
+    }
+  },
+  "fetches": {
+    "pod_a:t01_early_2014dec": {
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2014-12-15T00:00:00+00:00",
+      "stop_utc": "2014-12-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSAPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2014-12-15T00:00:00Z&stop=2014-12-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:22:56.865438+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSAPOD_2__20141215T000000_20141222T000000.csv",
+      "sha256": "46bab534bde1e982fbd238257a894eee7f636046c0cc702bdb6ae9b28151b2f1",
+      "bytes": 2975822,
+      "n_rows": 20159
+    },
+    "pod_a:t02_high_2015sep": {
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2015-09-15T00:00:00+00:00",
+      "stop_utc": "2015-09-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSAPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2015-09-15T00:00:00Z&stop=2015-09-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:22:59.869866+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSAPOD_2__20150915T000000_20150922T000000.csv",
+      "sha256": "f95aee11bf616a2d2d0bf5a825432797f0798fbaf95eeb18343a00ffab870803",
+      "bytes": 2955745,
+      "n_rows": 20159
+    },
+    "pod_a:t03_low_2016mar": {
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2016-03-15T00:00:00+00:00",
+      "stop_utc": "2016-03-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSAPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2016-03-15T00:00:00Z&stop=2016-03-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:02.965298+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSAPOD_2__20160315T000000_20160322T000000.csv",
+      "sha256": "a96066265ed5c13fe8b4e8f2cbab44f6de8088990586bb069a1b0a3bba88ea5f",
+      "bytes": 2942915,
+      "n_rows": 20159
+    },
+    "pod_a:t04_recent_2025sep": {
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2025-09-15T00:00:00+00:00",
+      "stop_utc": "2025-09-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSAPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2025-09-15T00:00:00Z&stop=2025-09-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:07.720762+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSAPOD_2__20250915T000000_20250922T000000.csv",
+      "sha256": "a40fce1724c718a2c33b86812b947c83b71c2bdb9129a24d01fde8ca4d499743",
+      "bytes": 2983071,
+      "n_rows": 20159
+    },
+    "pod_a:t05_recent_2026mar": {
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2026-03-15T00:00:00+00:00",
+      "stop_utc": "2026-03-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSAPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2026-03-15T00:00:00Z&stop=2026-03-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:10.778304+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSAPOD_2__20260315T000000_20260322T000000.csv",
+      "sha256": "ee999eb05aecdf6013769fa4f0ac3a8bcaf7a8e1f59b03291d56498ef50b0e1d",
+      "bytes": 2973302,
+      "n_rows": 20159
+    },
+    "pod_a:t06_recent_2026aug": {
+      "dataset": "SW_OPER_DNSAPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2026-08-15T00:00:00+00:00",
+      "stop_utc": "2026-08-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSAPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2026-08-15T00:00:00Z&stop=2026-08-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:13.885758+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSAPOD_2__20260815T000000_20260822T000000.csv",
+      "sha256": "b76da015dc4510ec77e61d2786280998531d33dbc79867885e1a19e729a67874",
+      "bytes": 2967069,
+      "n_rows": 20159
+    },
+    "pod_b:t01_early_2014dec": {
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2014-12-15T00:00:00+00:00",
+      "stop_utc": "2014-12-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSBPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2014-12-15T00:00:00Z&stop=2014-12-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:17.717690+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSBPOD_2__20141215T000000_20141222T000000.csv",
+      "sha256": "d30897035b3ea7bbcfb4614460948c0253f7b8d05e4b19e6e980ed31b9a34a99",
+      "bytes": 2952028,
+      "n_rows": 20159
+    },
+    "pod_b:t02_high_2015sep": {
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2015-09-15T00:00:00+00:00",
+      "stop_utc": "2015-09-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSBPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2015-09-15T00:00:00Z&stop=2015-09-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:20.701871+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSBPOD_2__20150915T000000_20150922T000000.csv",
+      "sha256": "46baf30319ce07ec218ea18b1e5230ae7ea2bc76649eb0ebc1f60ff4ef44b0e7",
+      "bytes": 2967060,
+      "n_rows": 20159
+    },
+    "pod_b:t03_low_2016mar": {
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2016-03-15T00:00:00+00:00",
+      "stop_utc": "2016-03-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSBPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2016-03-15T00:00:00Z&stop=2016-03-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:23.899561+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSBPOD_2__20160315T000000_20160322T000000.csv",
+      "sha256": "d2001f5e7efd78f47c23ebb15ecc2f98b294d39613aaf615be65863950d392cb",
+      "bytes": 2952322,
+      "n_rows": 20159
+    },
+    "pod_b:t04_recent_2025sep": {
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2025-09-15T00:00:00+00:00",
+      "stop_utc": "2025-09-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSBPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2025-09-15T00:00:00Z&stop=2025-09-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:27.207462+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSBPOD_2__20250915T000000_20250922T000000.csv",
+      "sha256": "a4fdd94e8482c846cc188d538afea36e3f6192f63a1b875883442df203e9a4f6",
+      "bytes": 2948570,
+      "n_rows": 20159
+    },
+    "pod_b:t05_recent_2026mar": {
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2026-03-15T00:00:00+00:00",
+      "stop_utc": "2026-03-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSBPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2026-03-15T00:00:00Z&stop=2026-03-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:30.129048+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSBPOD_2__20260315T000000_20260322T000000.csv",
+      "sha256": "0866bb784434536c6372a65b7d9752bb21e60406820c088feb08518cf27d277d",
+      "bytes": 2967991,
+      "n_rows": 20159
+    },
+    "pod_b:t06_recent_2026aug": {
+      "dataset": "SW_OPER_DNSBPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2026-08-15T00:00:00+00:00",
+      "stop_utc": "2026-08-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSBPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2026-08-15T00:00:00Z&stop=2026-08-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:32.869010+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSBPOD_2__20260815T000000_20260822T000000.csv",
+      "sha256": "42f73e215bc8eaafe97d4478c60a0bb837c22dadaa28c0f0d0c478ab0ad51e8b",
+      "bytes": 2970319,
+      "n_rows": 20159
+    },
+    "pod_c:t01_early_2014dec": {
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2014-12-15T00:00:00+00:00",
+      "stop_utc": "2014-12-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSCPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2014-12-15T00:00:00Z&stop=2014-12-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:36.527971+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSCPOD_2__20141215T000000_20141222T000000.csv",
+      "sha256": "d5cfb7bc756aaafdf599714a7647b029cf685a5f541d43836483b77fba160506",
+      "bytes": 2975403,
+      "n_rows": 20159
+    },
+    "pod_c:t02_high_2015sep": {
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2015-09-15T00:00:00+00:00",
+      "stop_utc": "2015-09-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSCPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2015-09-15T00:00:00Z&stop=2015-09-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:39.414294+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSCPOD_2__20150915T000000_20150922T000000.csv",
+      "sha256": "b0cd841f98d9002d59d4af53058810348c931f40ae0f0742e3d6e926dc1a111e",
+      "bytes": 2959362,
+      "n_rows": 20159
+    },
+    "pod_c:t03_low_2016mar": {
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2016-03-15T00:00:00+00:00",
+      "stop_utc": "2016-03-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSCPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2016-03-15T00:00:00Z&stop=2016-03-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:42.817913+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSCPOD_2__20160315T000000_20160322T000000.csv",
+      "sha256": "e38ede5808e2b58aab0b859edadf652fa04018650d94aee3da7c8e38c7519733",
+      "bytes": 2942955,
+      "n_rows": 20159
+    },
+    "pod_c:t04_recent_2025sep": {
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2025-09-15T00:00:00+00:00",
+      "stop_utc": "2025-09-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSCPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2025-09-15T00:00:00Z&stop=2025-09-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:45.887366+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSCPOD_2__20250915T000000_20250922T000000.csv",
+      "sha256": "b67974e69d7d0ad3127f09b758bc8689218d9b2a1d3652d3d0c90051166da9e7",
+      "bytes": 2982962,
+      "n_rows": 20159
+    },
+    "pod_c:t05_recent_2026mar": {
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2026-03-15T00:00:00+00:00",
+      "stop_utc": "2026-03-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSCPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2026-03-15T00:00:00Z&stop=2026-03-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:49.065331+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSCPOD_2__20260315T000000_20260322T000000.csv",
+      "sha256": "7df05b286c7bf72c39d0b0736dceac127dd876668b558a6b656a1c217e715338",
+      "bytes": 2973480,
+      "n_rows": 20159
+    },
+    "pod_c:t06_recent_2026aug": {
+      "dataset": "SW_OPER_DNSCPOD_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag",
+      "start_utc": "2026-08-15T00:00:00+00:00",
+      "stop_utc": "2026-08-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSCPOD_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density,density_orbitmean,validity_flag&start=2026-08-15T00:00:00Z&stop=2026-08-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:52.348297+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSCPOD_2__20260815T000000_20260822T000000.csv",
+      "sha256": "d52e3542477dbd00373a04790b426448ea7203b68b77fac886ee709f28543cea",
+      "bytes": 2967642,
+      "n_rows": 20159
+    },
+    "acc_a:t04_recent_2025sep": {
+      "dataset": "SW_OPER_DNSAACC_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density",
+      "start_utc": "2025-09-15T00:00:00+00:00",
+      "stop_utc": "2025-09-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSAACC_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density&start=2025-09-15T00:00:00Z&stop=2025-09-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:23:59.031617+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSAACC_2__20250915T000000_20250922T000000.csv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "n_rows": 0
+    },
+    "acc_c:t04_recent_2025sep": {
+      "dataset": "SW_OPER_DNSCACC_2_",
+      "parameters": "Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density",
+      "start_utc": "2025-09-15T00:00:00+00:00",
+      "stop_utc": "2025-09-22T00:00:00+00:00",
+      "source_url": "https://vires.services/hapi/data?dataset=SW_OPER_DNSCACC_2_&parameters=Timestamp,Latitude_GD,Longitude_GD,Height_GD,local_solar_time,density&start=2025-09-15T00:00:00Z&stop=2025-09-22T00:00:00Z&format=csv",
+      "retrieved_utc": "2027-01-02T09:24:00.487298+00:00",
+      "raw_file": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\data\\raw\\SW_OPER_DNSCACC_2__20250915T000000_20250922T000000.csv",
+      "sha256": "0988a58f9e4a2f9eb304bff22737424cbcdfbfee837c3af15a2bfec2a24980a4",
+      "bytes": 7310471,
+      "n_rows": 60479
+    }
+  },
+  "errors": []
+}

@@ -256,6 +256,12 @@ if __name__ == "__main__":
             from orbit_sim.visualization import reentry_visualization
             rows = reentry_experiments.run_all(verbose=True)
             reentry_visualization.generate_all_plots()
+    elif "--transferability" in sys.argv:
+        from orbit_sim.experiments import calibration_transferability
+        from orbit_sim.visualization import \
+            calibration_transferability_visualization
+        calibration_transferability.run_all()
+        calibration_transferability_visualization.main()
     elif "--calibration" in sys.argv:
         from orbit_sim.experiments import calibration_experiments
         from orbit_sim.visualization import calibration_visualization

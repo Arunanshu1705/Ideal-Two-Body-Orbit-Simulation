@@ -1,0 +1,240 @@
+{
+  "n_sets": 19,
+  "windows": {
+    "pod_a:t01_early_2014dec": {
+      "n_raw": 20160,
+      "n_accepted": 20040,
+      "window": "t01_early_2014dec",
+      "satellite": "A",
+      "product": "pod",
+      "alt_range_m": [
+        460069.959132663,
+        488695.78046898823
+      ]
+    },
+    "pod_a:t02_high_2015sep": {
+      "n_raw": 20160,
+      "n_accepted": 20050,
+      "window": "t02_high_2015sep",
+      "satellite": "A",
+      "product": "pod",
+      "alt_range_m": [
+        451095.235639167,
+        479930.9912961358
+      ]
+    },
+    "pod_a:t03_low_2016mar": {
+      "n_raw": 20160,
+      "n_accepted": 19650,
+      "window": "t03_low_2016mar",
+      "satellite": "A",
+      "product": "pod",
+      "alt_range_m": [
+        446312.4028556142,
+        475843.0896415496
+      ]
+    },
+    "pod_a:t04_recent_2025sep": {
+      "n_raw": 20160,
+      "n_accepted": 20160,
+      "window": "t04_recent_2025sep",
+      "satellite": "A",
+      "product": "pod",
+      "alt_range_m": [
+        435576.55525623355,
+        465704.81495680567
+      ]
+    },
+    "pod_a:t05_recent_2026mar": {
+      "n_raw": 20160,
+      "n_accepted": 20160,
+      "window": "t05_recent_2026mar",
+      "satellite": "A",
+      "product": "pod",
+      "alt_range_m": [
+        421111.2773330463,
+        451132.03431910276
+      ]
+    },
+    "pod_a:t06_recent_2026aug": {
+      "n_raw": 20160,
+      "n_accepted": 20160,
+      "window": "t06_recent_2026aug",
+      "satellite": "A",
+      "product": "pod",
+      "alt_range_m": [
+        417595.70977892913,
+        446868.7451286204
+      ]
+    },
+    "pod_b:t01_early_2014dec": {
+      "n_raw": 20160,
+      "n_accepted": 20160,
+      "window": "t01_early_2014dec",
+      "satellite": "B",
+      "product": "pod",
+      "alt_range_m": [
+        511860.9146569818,
+        540385.1775303409
+      ]
+    },
+    "pod_b:t02_high_2015sep": {
+      "n_raw": 20160,
+      "n_accepted": 20120,
+      "window": "t02_high_2015sep",
+      "satellite": "B",
+      "product": "pod",
+      "alt_range_m": [
+        507673.1883928543,
+        536860.4009568989
+      ]
+    },
+    "pod_b:t03_low_2016mar": {
+      "n_raw": 20160,
+      "n_accepted": 19570,
+      "window": "t03_low_2016mar",
+      "satellite": "B",
+      "product": "pod",
+      "alt_range_m": [
+        505526.4521526182,
+        535498.3742862549
+      ]
+    },
+    "pod_b:t04_recent_2025sep": {
+      "n_raw": 20160,
+      "n_accepted": 19920,
+      "window": "t04_recent_2025sep",
+      "satellite": "B",
+      "product": "pod",
+      "alt_range_m": [
+        489500.02846749965,
+        518999.08395124506
+      ]
+    },
+    "pod_b:t05_recent_2026mar": {
+      "n_raw": 20160,
+      "n_accepted": 20160,
+      "window": "t05_recent_2026mar",
+      "satellite": "B",
+      "product": "pod",
+      "alt_range_m": [
+        483203.58928596973,
+        513478.13201258983
+      ]
+    },
+    "pod_b:t06_recent_2026aug": {
+      "n_raw": 20160,
+      "n_accepted": 20160,
+      "window": "t06_recent_2026aug",
+      "satellite": "B",
+      "product": "pod",
+      "alt_range_m": [
+        480276.3320021229,
+        510136.1545159584
+      ]
+    },
+    "acc_c:t04_recent_2025sep": {
+      "n_raw": 60480,
+      "n_accepted": 50051,
+      "window": "t04_recent_2025sep",
+      "satellite": "C",
+      "product": "acc",
+      "alt_range_m": [
+        435580.9013796989,
+        465716.54902585037
+      ]
+    },
+    "pod_c:t01_early_2014dec": {
+      "n_raw": 20160,
+      "n_accepted": 20040,
+      "window": "t01_early_2014dec",
+      "satellite": "C",
+      "product": "pod",
+      "alt_range_m": [
+        460074.5638637319,
+        488700.30289118644
+      ]
+    },
+    "pod_c:t02_high_2015sep": {
+      "n_raw": 20160,
+      "n_accepted": 20160,
+      "window": "t02_high_2015sep",
+      "satellite": "C",
+      "product": "pod",
+      "alt_range_m": [
+        451091.3064490985,
+        479937.9192346502
+      ]
+    },
+    "pod_c:t03_low_2016mar": {
+      "n_raw": 20160,
+      "n_accepted": 19650,
+      "window": "t03_low_2016mar",
+      "satellite": "C",
+      "product": "pod",
+      "alt_range_m": [
+        446290.0103827128,
+        475843.71897113696
+      ]
+    },
+    "pod_c:t04_recent_2025sep": {
+      "n_raw": 20160,
+      "n_accepted": 20160,
+      "window": "t04_recent_2025sep",
+      "satellite": "C",
+      "product": "pod",
+      "alt_range_m": [
+        435580.9013796989,
+        465713.48872315884
+      ]
+    },
+    "pod_c:t05_recent_2026mar": {
+      "n_raw": 20160,
+      "n_accepted": 20160,
+      "window": "t05_recent_2026mar",
+      "satellite": "C",
+      "product": "pod",
+      "alt_range_m": [
+        421119.483959008,
+        451105.1480049938
+      ]
+    },
+    "pod_c:t06_recent_2026aug": {
+      "n_raw": 20160,
+      "n_accepted": 20160,
+      "window": "t06_recent_2026aug",
+      "satellite": "C",
+      "product": "pod",
+      "alt_range_m": [
+        417608.2269083774,
+        446855.8876010366
+      ]
+    }
+  },
+  "sets_out": {
+    "a_pod": {
+      "n": 120220,
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\csv\\t_a_pod_comparison.csv",
+      "satellite": "A",
+      "product": "pod"
+    },
+    "b_pod": {
+      "n": 120090,
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\csv\\t_b_pod_comparison.csv",
+      "satellite": "B",
+      "product": "pod"
+    },
+    "c_acc": {
+      "n": 50051,
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\csv\\t_c_acc_comparison.csv",
+      "satellite": "C",
+      "product": "acc"
+    },
+    "c_pod": {
+      "n": 120330,
+      "csv": "D:\\Ideal-Two-Body-Orbit-Simulation\\results\\calibration_transferability\\csv\\t_c_pod_comparison.csv",
+      "satellite": "C",
+      "product": "pod"
+    }
+  }
+}

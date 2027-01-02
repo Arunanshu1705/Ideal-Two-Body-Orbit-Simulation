@@ -1,0 +1,10 @@
+{
+  "n_windows": 14,
+  "pearson_vs_C": {
+    "mean_f107": 0.20088261850617778,
+    "mean_f107a": 0.21722330063703618,
+    "mean_ap": -0.13086687202747993,
+    "mean_alt_km": -0.13254906141757056
+  },
+  "caveat": "~14 windows; correlation is not causation"
+}
