@@ -1,0 +1,50 @@
+{
+  "model_type": "solar",
+  "coefficients": {
+    "intercept": -0.5093485496486595,
+    "beta_f107": 0.23232759780680604,
+    "beta_f107a": -0.1159779138014664
+  },
+  "feature_names": [
+    "f107",
+    "f107a"
+  ],
+  "feature_mean": {
+    "f107": 92.7426014319809,
+    "f107a": 92.54296728444301
+  },
+  "feature_std": {
+    "f107": 27.80277044300689,
+    "f107a": 32.01204951316283
+  },
+  "domain_min": {
+    "f107": 66.7,
+    "f107a": 67.17530864197545
+  },
+  "domain_max": {
+    "f107": 152.4,
+    "f107a": 154.52222222222136
+  },
+  "training": {
+    "training_start_utc": "2017-09-08 00:00:00",
+    "training_end_utc": "2022-12-26 23:59:30",
+    "years": [
+      2017,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "satellites": [
+      "A"
+    ],
+    "n_obs": 100560,
+    "qc": "relaxed Stage-10 QC (comparison tables already filtered)",
+    "source_csvs": [
+      "a_pod_comparison.csv"
+    ]
+  },
+  "metrics": {},
+  "version": "msis-cal-1.0",
+  "created_utc": "2026-12-30T18:33:57.968980+00:00"
+}

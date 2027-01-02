@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "train": 100560,
+    "temporal_holdout": 60480,
+    "cross_sat_train_period": 200285,
+    "cross_sat_holdout": 120960,
+    "acc_holdout": 143523
+  },
+  "rules": {
+    "train": "POD Swarm-A, year<=2022",
+    "temporal_holdout": "POD Swarm-A, year>=2023",
+    "cross_sat_holdout": "POD Swarm-B/C, year>=2023",
+    "cross_sat_train_period": "POD Swarm-B/C, year<=2022",
+    "acc_holdout": "ACC product (2024 windows only)",
+    "excluded": "non-POD/ACC products"
+  }
+}

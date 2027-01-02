@@ -1,0 +1,16 @@
+{
+  "epochs": [
+    [
+      "quiet_2019jul",
+      "2019-07-15T00:00:00+00:00"
+    ],
+    [
+      "storm_2024may",
+      "2024-05-07T00:00:00+00:00"
+    ]
+  ],
+  "satellite": "project reference (500 kg, Cd=2.2, A=2 m^2)",
+  "note": "density-sensitivity experiment, not a Swarm sim",
+  "t_max_days": 1095.75,
+  "rtol": 1e-08
+}

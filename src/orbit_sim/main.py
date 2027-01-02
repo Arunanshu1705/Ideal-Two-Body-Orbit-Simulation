@@ -256,6 +256,12 @@ if __name__ == "__main__":
             from orbit_sim.visualization import reentry_visualization
             rows = reentry_experiments.run_all(verbose=True)
             reentry_visualization.generate_all_plots()
+    elif "--calibration" in sys.argv:
+        from orbit_sim.experiments import calibration_experiments
+        from orbit_sim.visualization import calibration_visualization
+        calibration_experiments.run_all(
+            skip_orbital="--skip-orbital" in sys.argv)
+        calibration_visualization.main()
     elif "--drag" in sys.argv:
         from orbit_sim.experiments import drag_experiments
         from orbit_sim.visualization import drag_visualization

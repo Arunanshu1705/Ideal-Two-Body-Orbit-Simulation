@@ -502,3 +502,44 @@ python scripts/validate_observational_validation.py
 
 Outputs: `results/observational_validation/` (raw payloads, processed
 CSVs/npz, comparison tables, metrics, 15 plots, validation report).
+
+## Stage 11: NRLMSISE-00 Calibration and Independent Validation
+
+Stage 11 fits and independently validates multiplicative density
+corrections to NRLMSISE-00 on the Stage-10 Swarm dataset, with strict
+leakage prevention (chronological + satellite-aware partitions),
+leave-one-window-out model selection, day-block bootstrap uncertainty,
+and an opt-in calibrated atmosphere provider.
+
+### Partition
+
+- Train: Swarm-A POD 2017-2022 (100,560 obs).
+- Temporal holdout: Swarm-A POD 2023-2025 (60,480).
+- Cross-satellite holdout: Swarm-B/C POD 2023-2025 (120,960).
+- ACC holdout: Swarm-A ACC, all windows (143,523).
+
+### Result
+
+A constant correction C = 0.601 (ln C = -0.509) was selected: it is the
+only candidate improving leave-one-window-out CV and it generalizes to
+both holdouts - RMSLE 0.421 -> 0.249 (temporal) and 0.428 -> 0.267
+(cross-satellite), with bootstrap CIs excluding zero.  Solar-activity
+and multivariable corrections failed independent validation (mostly
+out-of-domain, no CV gain) and were rejected.  Caveat: the constant
+correction overcorrects holdout bias (geomean ratio ~0.87), so
+NRLMSISE-00 uncalibrated remains the recommended default unless the
+log-error improvement is wanted.  Full details:
+`docs/reports/NRLMSISE00_CALIBRATION_AND_VALIDATION_REPORT.md`.
+
+### Commands
+
+```
+python -m orbit_sim.experiments.calibration_experiments [--skip-orbital]
+python -m orbit_sim.visualization.calibration_visualization
+python main.py --calibration [--skip-orbital]
+python -m pytest tests/test_msis_calibration.py -q
+```
+
+Outputs: `results/calibration/` (artifacts, metrics, predictions,
+bootstrap, metadata, 18 plots).  The original NRLMSISE-00 provider is
+unchanged; calibration is opt-in via `CalibratedDensityProvider`.
